@@ -1,0 +1,235 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Účet je už nastavený",
+      "reauth_successful": "Opětovné přihlášení proběhlo úspěšně"
+    },
+    "error": {
+      "cannot_connect": "Připojení se nezdařilo",
+      "invalid_auth": "Neplatné přihlášení",
+      "invalid_verification_code": "Ověřovací kód je neplatný nebo jeho platnost vypršela.",
+      "unknown": "Neočekávaná chyba",
+      "no_mower": "Na tomto účtu ECOVACS nebyla nalezena žádná sekačka GOAT.",
+      "invalid_name": "Zadejte název."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "name": "Název",
+          "country": "Země",
+          "password": "Heslo",
+          "username": "Uživatelské jméno"
+        }
+      },
+      "device_verification": {
+        "data": {
+          "verification_code": "Ověřovací kód"
+        },
+        "description": "Zadejte ověřovací kód, který ECOVACS poslala na {username}, a potvrďte tak Home Assistant jako důvěryhodné zařízení."
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Heslo"
+        },
+        "description": "Zadejte heslo ECOVACS pro {username}, aby se integrace znovu připojila."
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "reauth_started": "Dokončete okno opětovného přihlášení a znovu připojte účet ECOVACS."
+    },
+    "step": {
+      "init": {
+        "title": "Ecovacs GOAT G1",
+        "description": "Změňte nastavení ladicího záznamu nebo spusťte nové přihlášení ECOVACS.",
+        "menu_options": {
+          "configure": "Ladicí záznam",
+          "reauthenticate": "Znovu přihlásit účet"
+        }
+      },
+      "configure": {
+        "description": "{warning}",
+        "data": {
+          "debug_capture_raw_payloads": "Zahrnout nezpracovaná data do ladicích záznamů",
+          "debug_capture_max_duration_minutes": "Maximální délka záznamu",
+          "debug_capture_max_size_mb": "Maximální velikost záznamu"
+        }
+      },
+      "reauthenticate": {
+        "title": "Znovu přihlásit účet",
+        "description": "Tím se odhlásí uložená relace ECOVACS uživatele {username} a začne nové přihlášení. Je potřeba heslo k účtu a ECOVACS může poslat nový ověřovací kód e-mailem."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Nabíjí se"
+      }
+    },
+    "number": {
+      "cut_direction": {
+        "name": "Směr sečení"
+      },
+      "rain_delay": {
+        "name": "Prodleva po dešti"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Úroveň baterie"
+      },
+      "current_task": {
+        "name": "Aktuální úloha",
+        "state": {
+          "mowing": "Sečení",
+          "edge_mowing": "Sečení okraje",
+          "trimming": "Zastřihávání okrajů",
+          "zone_mowing": "Sečení zóny"
+        }
+      },
+      "error": {
+        "name": "Chyba",
+        "state_attributes": {
+          "description": {
+            "name": "Popis"
+          }
+        }
+      },
+      "lifespan_blade": {
+        "name": "Životnost nožů"
+      },
+      "lifespan_lens_brush": {
+        "name": "Životnost kartáčku čočky"
+      },
+      "firmware_version": {
+        "name": "Verze firmwaru"
+      },
+      "goat_g1_model_line": {
+        "name": "Modelová řada GOAT"
+      },
+      "lifespan_trimmer_line": {
+        "name": "Životnost struny zastřihovače"
+      },
+      "lifespan_trimmer_brush": {
+        "name": "Životnost kartáčku zastřihovače"
+      },
+      "next_scheduled_mow": {
+        "name": "Další naplánované sečení"
+      },
+      "network_ip": {
+        "name": "IP adresa"
+      },
+      "network_rssi": {
+        "name": "Signál Wi-Fi"
+      },
+      "network_ssid": {
+        "name": "SSID Wi-Fi"
+      },
+      "live_map": {
+        "name": "Živá mapa"
+      },
+      "debug_capture": {
+        "name": "Ladicí záznam",
+        "state_attributes": {
+          "active_session": {
+            "name": "Aktivní relace"
+          },
+          "retained_sessions": {
+            "name": "Uchované relace"
+          },
+          "latest_download_url": {
+            "name": "Poslední adresa URL ke stažení"
+          },
+          "latest_export_session": {
+            "name": "Poslední exportovaná relace"
+          }
+        }
+      },
+      "stats_area": {
+        "name": "Posečená plocha"
+      },
+      "stats_job_area": {
+        "name": "Plocha sečení"
+      },
+      "stats_progress": {
+        "name": "Průběh sečení"
+      },
+      "stats_time": {
+        "name": "Doba sečení"
+      },
+      "total_stats_area": {
+        "name": "Celková posečená plocha"
+      },
+      "total_stats_cleanings": {
+        "name": "Celkový počet sečení"
+      },
+      "total_stats_time": {
+        "name": "Celková doba sečení"
+      }
+    },
+    "select": {
+      "mowing_efficiency": {
+        "name": "Účinnost sečení"
+      },
+      "obstacle_avoidance": {
+        "name": "Objíždění překážek"
+      }
+    },
+    "switch": {
+      "ai_recognition": {
+        "name": "Rozpoznávání AI"
+      },
+      "animal_protection": {
+        "name": "Ochrana zvířat"
+      },
+      "border_switch": {
+        "name": "Sečení okraje"
+      },
+      "cross_map_border_warning": {
+        "name": "Upozornění na hranici mapy"
+      },
+      "move_up_warning": {
+        "name": "Upozornění na zvednutí"
+      },
+      "rain_sensor": {
+        "name": "Dešťový senzor"
+      },
+      "safer_mode": {
+        "name": "Bezpečný režim"
+      }
+    },
+    "time": {
+      "animal_protection_end": {
+        "name": "Konec ochrany zvířat"
+      },
+      "animal_protection_start": {
+        "name": "Začátek ochrany zvířat"
+      }
+    },
+    "button": {
+      "end_mowing": {
+        "name": "Zastavit sečení"
+      },
+      "refresh_state": {
+        "name": "Obnovit stav"
+      },
+      "trim_edges": {
+        "name": "Zastřihnout okraje"
+      },
+      "start_debug_capture": {
+        "name": "Spustit ladicí záznam"
+      },
+      "stop_debug_capture": {
+        "name": "Zastavit ladicí záznam"
+      },
+      "export_debug_capture": {
+        "name": "Exportovat ladicí záznam"
+      },
+      "clear_debug_capture": {
+        "name": "Vymazat ladicí záznamy"
+      }
+    }
+  }
+}

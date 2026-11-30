@@ -1,0 +1,235 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Kontot är redan konfigurerat",
+      "reauth_successful": "Inloggningen lyckades igen"
+    },
+    "error": {
+      "cannot_connect": "Det gick inte att ansluta",
+      "invalid_auth": "Ogiltig inloggning",
+      "invalid_verification_code": "Verifieringskoden är ogiltig eller har gått ut.",
+      "unknown": "Oväntat fel",
+      "no_mower": "Ingen GOAT-klippare hittades på det här ECOVACS-kontot.",
+      "invalid_name": "Ange ett namn."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "name": "Namn",
+          "country": "Land",
+          "password": "Lösenord",
+          "username": "Användarnamn"
+        }
+      },
+      "device_verification": {
+        "data": {
+          "verification_code": "Verifieringskod"
+        },
+        "description": "Ange verifieringskoden som ECOVACS skickade till {username} för att bekräfta Home Assistant som en betrodd enhet."
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Lösenord"
+        },
+        "description": "Ange ECOVACS-lösenordet för {username} för att ansluta integrationen igen."
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "reauth_started": "Slutför inloggningsfönstret för att ansluta ECOVACS-kontot igen."
+    },
+    "step": {
+      "init": {
+        "title": "Ecovacs GOAT G1",
+        "description": "Ändra felsökningsinspelningen eller starta en ny ECOVACS-inloggning.",
+        "menu_options": {
+          "configure": "Felsökningsinspelning",
+          "reauthenticate": "Logga in kontot igen"
+        }
+      },
+      "configure": {
+        "description": "{warning}",
+        "data": {
+          "debug_capture_raw_payloads": "Ta med rådata i felsökningsinspelningar",
+          "debug_capture_max_duration_minutes": "Längsta inspelningstid",
+          "debug_capture_max_size_mb": "Största inspelningsstorlek"
+        }
+      },
+      "reauthenticate": {
+        "title": "Logga in kontot igen",
+        "description": "Detta loggar ut den sparade ECOVACS-sessionen för {username} och startar en ny inloggning. Kontolösenordet behövs, och ECOVACS kan skicka en ny verifieringskod med e-post."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Laddar"
+      }
+    },
+    "number": {
+      "cut_direction": {
+        "name": "Klippriktning"
+      },
+      "rain_delay": {
+        "name": "Väntetid efter regn"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Batterinivå"
+      },
+      "current_task": {
+        "name": "Aktuell uppgift",
+        "state": {
+          "mowing": "Klipper",
+          "edge_mowing": "Kantklippning",
+          "trimming": "Kanttrimning",
+          "zone_mowing": "Zonklippning"
+        }
+      },
+      "error": {
+        "name": "Fel",
+        "state_attributes": {
+          "description": {
+            "name": "Beskrivning"
+          }
+        }
+      },
+      "lifespan_blade": {
+        "name": "Knivarnas livslängd"
+      },
+      "lifespan_lens_brush": {
+        "name": "Linsborstens livslängd"
+      },
+      "firmware_version": {
+        "name": "Version av den inbyggda programvaran"
+      },
+      "goat_g1_model_line": {
+        "name": "GOAT-modellserie"
+      },
+      "lifespan_trimmer_line": {
+        "name": "Trimmertrådens livslängd"
+      },
+      "lifespan_trimmer_brush": {
+        "name": "Trimmerborstens livslängd"
+      },
+      "next_scheduled_mow": {
+        "name": "Nästa schemalagda klippning"
+      },
+      "network_ip": {
+        "name": "IP-adress"
+      },
+      "network_rssi": {
+        "name": "Wi-Fi-signal"
+      },
+      "network_ssid": {
+        "name": "Wi-Fi-SSID"
+      },
+      "live_map": {
+        "name": "Livekarta"
+      },
+      "debug_capture": {
+        "name": "Felsökningsinspelning",
+        "state_attributes": {
+          "active_session": {
+            "name": "Aktiv session"
+          },
+          "retained_sessions": {
+            "name": "Sparade sessioner"
+          },
+          "latest_download_url": {
+            "name": "Senaste nedladdnings-URL"
+          },
+          "latest_export_session": {
+            "name": "Senaste exporterade sessionen"
+          }
+        }
+      },
+      "stats_area": {
+        "name": "Klippt yta"
+      },
+      "stats_job_area": {
+        "name": "Klippområde"
+      },
+      "stats_progress": {
+        "name": "Klippningsförlopp"
+      },
+      "stats_time": {
+        "name": "Klippningstid"
+      },
+      "total_stats_area": {
+        "name": "Total klippt yta"
+      },
+      "total_stats_cleanings": {
+        "name": "Totalt antal klippningar"
+      },
+      "total_stats_time": {
+        "name": "Total klippningstid"
+      }
+    },
+    "select": {
+      "mowing_efficiency": {
+        "name": "Klippningseffektivitet"
+      },
+      "obstacle_avoidance": {
+        "name": "Hinderundvikning"
+      }
+    },
+    "switch": {
+      "ai_recognition": {
+        "name": "AI-igenkänning"
+      },
+      "animal_protection": {
+        "name": "Djurskydd"
+      },
+      "border_switch": {
+        "name": "Kantklippning"
+      },
+      "cross_map_border_warning": {
+        "name": "Varning vid kartgräns"
+      },
+      "move_up_warning": {
+        "name": "Lyftvarning"
+      },
+      "rain_sensor": {
+        "name": "Regnsensor"
+      },
+      "safer_mode": {
+        "name": "Säkert läge"
+      }
+    },
+    "time": {
+      "animal_protection_end": {
+        "name": "Djurskydd slutar"
+      },
+      "animal_protection_start": {
+        "name": "Djurskydd börjar"
+      }
+    },
+    "button": {
+      "end_mowing": {
+        "name": "Stoppa klippningen"
+      },
+      "refresh_state": {
+        "name": "Uppdatera status"
+      },
+      "trim_edges": {
+        "name": "Trimma kanter"
+      },
+      "start_debug_capture": {
+        "name": "Starta felsökningsinspelning"
+      },
+      "stop_debug_capture": {
+        "name": "Stoppa felsökningsinspelning"
+      },
+      "export_debug_capture": {
+        "name": "Exportera felsökningsinspelning"
+      },
+      "clear_debug_capture": {
+        "name": "Rensa felsökningsinspelningar"
+      }
+    }
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Konto jest już skonfigurowane",
+      "reauth_successful": "Ponowne logowanie powiodło się"
+    },
+    "error": {
+      "cannot_connect": "Nie udało się połączyć",
+      "invalid_auth": "Nieprawidłowe logowanie",
+      "invalid_verification_code": "Kod weryfikacyjny jest nieprawidłowy lub wygasł.",
+      "unknown": "Nieoczekiwany błąd",
+      "no_mower": "Na tym koncie ECOVACS nie znaleziono kosiarki GOAT.",
+      "invalid_name": "Wpisz nazwę."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "name": "Nazwa",
+          "country": "Kraj",
+          "password": "Hasło",
+          "username": "Nazwa użytkownika"
+        }
+      },
+      "device_verification": {
+        "data": {
+          "verification_code": "Kod weryfikacyjny"
+        },
+        "description": "Wpisz kod weryfikacyjny, który ECOVACS wysłało do {username}, aby potwierdzić Home Assistant jako zaufane urządzenie."
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Hasło"
+        },
+        "description": "Wpisz hasło ECOVACS dla {username}, aby ponownie połączyć integrację."
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "reauth_started": "Dokończ okno ponownego logowania, aby połączyć konto ECOVACS."
+    },
+    "step": {
+      "init": {
+        "title": "Ecovacs GOAT G1",
+        "description": "Zmień ustawienia zapisu debugowania albo rozpocznij nowe logowanie ECOVACS.",
+        "menu_options": {
+          "configure": "Zapis debugowania",
+          "reauthenticate": "Zaloguj konto ponownie"
+        }
+      },
+      "configure": {
+        "description": "{warning}",
+        "data": {
+          "debug_capture_raw_payloads": "Dołączaj surowe dane do zapisów debugowania",
+          "debug_capture_max_duration_minutes": "Maksymalny czas zapisu",
+          "debug_capture_max_size_mb": "Maksymalny rozmiar zapisu"
+        }
+      },
+      "reauthenticate": {
+        "title": "Zaloguj konto ponownie",
+        "description": "To wylogowuje zapisaną sesję ECOVACS użytkownika {username} i rozpoczyna nowe logowanie. Potrzebne jest hasło do konta, a ECOVACS może wysłać nowy kod weryfikacyjny e-mailem."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Ładowanie"
+      }
+    },
+    "number": {
+      "cut_direction": {
+        "name": "Kierunek koszenia"
+      },
+      "rain_delay": {
+        "name": "Opóźnienie po deszczu"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Poziom baterii"
+      },
+      "current_task": {
+        "name": "Bieżące zadanie",
+        "state": {
+          "mowing": "Koszenie",
+          "edge_mowing": "Koszenie krawędzi",
+          "trimming": "Przycinanie krawędzi",
+          "zone_mowing": "Koszenie strefy"
+        }
+      },
+      "error": {
+        "name": "Błąd",
+        "state_attributes": {
+          "description": {
+            "name": "Opis"
+          }
+        }
+      },
+      "lifespan_blade": {
+        "name": "Żywotność ostrzy"
+      },
+      "lifespan_lens_brush": {
+        "name": "Żywotność szczotki obiektywu"
+      },
+      "firmware_version": {
+        "name": "Wersja oprogramowania"
+      },
+      "goat_g1_model_line": {
+        "name": "Linia modeli GOAT"
+      },
+      "lifespan_trimmer_line": {
+        "name": "Żywotność żyłki przycinarki"
+      },
+      "lifespan_trimmer_brush": {
+        "name": "Żywotność szczotki przycinarki"
+      },
+      "next_scheduled_mow": {
+        "name": "Następne zaplanowane koszenie"
+      },
+      "network_ip": {
+        "name": "Adres IP"
+      },
+      "network_rssi": {
+        "name": "Sygnał Wi-Fi"
+      },
+      "network_ssid": {
+        "name": "SSID Wi-Fi"
+      },
+      "live_map": {
+        "name": "Mapa na żywo"
+      },
+      "debug_capture": {
+        "name": "Zapis debugowania",
+        "state_attributes": {
+          "active_session": {
+            "name": "Aktywna sesja"
+          },
+          "retained_sessions": {
+            "name": "Zachowane sesje"
+          },
+          "latest_download_url": {
+            "name": "Ostatni adres URL pobierania"
+          },
+          "latest_export_session": {
+            "name": "Ostatnia wyeksportowana sesja"
+          }
+        }
+      },
+      "stats_area": {
+        "name": "Skoszona powierzchnia"
+      },
+      "stats_job_area": {
+        "name": "Powierzchnia koszenia"
+      },
+      "stats_progress": {
+        "name": "Postęp koszenia"
+      },
+      "stats_time": {
+        "name": "Czas koszenia"
+      },
+      "total_stats_area": {
+        "name": "Łączna skoszona powierzchnia"
+      },
+      "total_stats_cleanings": {
+        "name": "Łączna liczba koszeń"
+      },
+      "total_stats_time": {
+        "name": "Łączny czas koszenia"
+      }
+    },
+    "select": {
+      "mowing_efficiency": {
+        "name": "Wydajność koszenia"
+      },
+      "obstacle_avoidance": {
+        "name": "Omijanie przeszkód"
+      }
+    },
+    "switch": {
+      "ai_recognition": {
+        "name": "Rozpoznawanie AI"
+      },
+      "animal_protection": {
+        "name": "Ochrona zwierząt"
+      },
+      "border_switch": {
+        "name": "Koszenie krawędzi"
+      },
+      "cross_map_border_warning": {
+        "name": "Ostrzeżenie o granicy mapy"
+      },
+      "move_up_warning": {
+        "name": "Ostrzeżenie o podniesieniu"
+      },
+      "rain_sensor": {
+        "name": "Czujnik deszczu"
+      },
+      "safer_mode": {
+        "name": "Tryb bezpieczny"
+      }
+    },
+    "time": {
+      "animal_protection_end": {
+        "name": "Koniec ochrony zwierząt"
+      },
+      "animal_protection_start": {
+        "name": "Początek ochrony zwierząt"
+      }
+    },
+    "button": {
+      "end_mowing": {
+        "name": "Zatrzymaj koszenie"
+      },
+      "refresh_state": {
+        "name": "Odśwież stan"
+      },
+      "trim_edges": {
+        "name": "Przytnij krawędzie"
+      },
+      "start_debug_capture": {
+        "name": "Rozpocznij zapis debugowania"
+      },
+      "stop_debug_capture": {
+        "name": "Zatrzymaj zapis debugowania"
+      },
+      "export_debug_capture": {
+        "name": "Eksportuj zapis debugowania"
+      },
+      "clear_debug_capture": {
+        "name": "Wyczyść zapisy debugowania"
+      }
+    }
+  }
+}

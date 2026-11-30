@@ -1,0 +1,235 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Ο λογαριασμός είναι ήδη ρυθμισμένος",
+      "reauth_successful": "Η επανασύνδεση ολοκληρώθηκε"
+    },
+    "error": {
+      "cannot_connect": "Η σύνδεση απέτυχε",
+      "invalid_auth": "Μη έγκυρη σύνδεση",
+      "invalid_verification_code": "Ο κωδικός επαλήθευσης δεν είναι έγκυρος ή έχει λήξει.",
+      "unknown": "Απρόσμενο σφάλμα",
+      "no_mower": "Δεν βρέθηκε χλοοκοπτικό GOAT σε αυτόν τον λογαριασμό ECOVACS.",
+      "invalid_name": "Πληκτρολογήστε ένα όνομα."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "name": "Όνομα",
+          "country": "Χώρα",
+          "password": "Κωδικός πρόσβασης",
+          "username": "Όνομα χρήστη"
+        }
+      },
+      "device_verification": {
+        "data": {
+          "verification_code": "Κωδικός επαλήθευσης"
+        },
+        "description": "Πληκτρολογήστε τον κωδικό επαλήθευσης που έστειλε η ECOVACS στο {username} για να επιβεβαιώσετε το Home Assistant ως αξιόπιστη συσκευή."
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Κωδικός πρόσβασης"
+        },
+        "description": "Πληκτρολογήστε τον κωδικό ECOVACS του {username} για να συνδέσετε ξανά την ενσωμάτωση."
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "reauth_started": "Ολοκληρώστε το παράθυρο επανασύνδεσης για να συνδέσετε ξανά τον λογαριασμό ECOVACS."
+    },
+    "step": {
+      "init": {
+        "title": "Ecovacs GOAT G1",
+        "description": "Αλλάξτε τις ρυθμίσεις καταγραφής εντοπισμού σφαλμάτων ή ξεκινήστε νέα σύνδεση ECOVACS.",
+        "menu_options": {
+          "configure": "Καταγραφή εντοπισμού σφαλμάτων",
+          "reauthenticate": "Επανασύνδεση λογαριασμού"
+        }
+      },
+      "configure": {
+        "description": "{warning}",
+        "data": {
+          "debug_capture_raw_payloads": "Συμπερίληψη πρωτογενών δεδομένων στις καταγραφές εντοπισμού σφαλμάτων",
+          "debug_capture_max_duration_minutes": "Μέγιστη διάρκεια καταγραφής",
+          "debug_capture_max_size_mb": "Μέγιστο μέγεθος καταγραφής"
+        }
+      },
+      "reauthenticate": {
+        "title": "Επανασύνδεση λογαριασμού",
+        "description": "Αυτό αποσυνδέει την αποθηκευμένη περίοδο λειτουργίας ECOVACS του {username} και ξεκινά νέα σύνδεση. Χρειάζεται ο κωδικός του λογαριασμού και η ECOVACS μπορεί να στείλει νέο κωδικό επαλήθευσης με email."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Φορτίζει"
+      }
+    },
+    "number": {
+      "cut_direction": {
+        "name": "Κατεύθυνση κοπής"
+      },
+      "rain_delay": {
+        "name": "Αναμονή μετά τη βροχή"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Στάθμη μπαταρίας"
+      },
+      "current_task": {
+        "name": "Τρέχουσα εργασία",
+        "state": {
+          "mowing": "Κούρεμα",
+          "edge_mowing": "Κούρεμα άκρης",
+          "trimming": "Ξάκρισμα άκρων",
+          "zone_mowing": "Κούρεμα ζώνης"
+        }
+      },
+      "error": {
+        "name": "Σφάλμα",
+        "state_attributes": {
+          "description": {
+            "name": "Περιγραφή"
+          }
+        }
+      },
+      "lifespan_blade": {
+        "name": "Διάρκεια ζωής λεπίδων"
+      },
+      "lifespan_lens_brush": {
+        "name": "Διάρκεια ζωής βούρτσας φακού"
+      },
+      "firmware_version": {
+        "name": "Έκδοση υλικολογισμικού"
+      },
+      "goat_g1_model_line": {
+        "name": "Σειρά μοντέλων GOAT"
+      },
+      "lifespan_trimmer_line": {
+        "name": "Διάρκεια ζωής πετονιάς ξακριστή"
+      },
+      "lifespan_trimmer_brush": {
+        "name": "Διάρκεια ζωής βούρτσας ξακριστή"
+      },
+      "next_scheduled_mow": {
+        "name": "Επόμενο προγραμματισμένο κούρεμα"
+      },
+      "network_ip": {
+        "name": "Διεύθυνση IP"
+      },
+      "network_rssi": {
+        "name": "Σήμα Wi-Fi"
+      },
+      "network_ssid": {
+        "name": "SSID Wi-Fi"
+      },
+      "live_map": {
+        "name": "Ζωντανός χάρτης"
+      },
+      "debug_capture": {
+        "name": "Καταγραφή εντοπισμού σφαλμάτων",
+        "state_attributes": {
+          "active_session": {
+            "name": "Ενεργή περίοδος"
+          },
+          "retained_sessions": {
+            "name": "Διατηρημένες περίοδοι"
+          },
+          "latest_download_url": {
+            "name": "Τελευταία διεύθυνση λήψης"
+          },
+          "latest_export_session": {
+            "name": "Τελευταία εξαγόμενη περίοδος"
+          }
+        }
+      },
+      "stats_area": {
+        "name": "Κομμένη επιφάνεια"
+      },
+      "stats_job_area": {
+        "name": "Επιφάνεια κουρέματος"
+      },
+      "stats_progress": {
+        "name": "Πρόοδος κουρέματος"
+      },
+      "stats_time": {
+        "name": "Διάρκεια κουρέματος"
+      },
+      "total_stats_area": {
+        "name": "Συνολική κομμένη επιφάνεια"
+      },
+      "total_stats_cleanings": {
+        "name": "Συνολικά κουρέματα"
+      },
+      "total_stats_time": {
+        "name": "Συνολική διάρκεια κουρέματος"
+      }
+    },
+    "select": {
+      "mowing_efficiency": {
+        "name": "Αποδοτικότητα κουρέματος"
+      },
+      "obstacle_avoidance": {
+        "name": "Αποφυγή εμποδίων"
+      }
+    },
+    "switch": {
+      "ai_recognition": {
+        "name": "Αναγνώριση AI"
+      },
+      "animal_protection": {
+        "name": "Προστασία ζώων"
+      },
+      "border_switch": {
+        "name": "Κούρεμα άκρης"
+      },
+      "cross_map_border_warning": {
+        "name": "Προειδοποίηση ορίου χάρτη"
+      },
+      "move_up_warning": {
+        "name": "Προειδοποίηση ανασήκωσης"
+      },
+      "rain_sensor": {
+        "name": "Αισθητήρας βροχής"
+      },
+      "safer_mode": {
+        "name": "Ασφαλής λειτουργία"
+      }
+    },
+    "time": {
+      "animal_protection_end": {
+        "name": "Τέλος προστασίας ζώων"
+      },
+      "animal_protection_start": {
+        "name": "Έναρξη προστασίας ζώων"
+      }
+    },
+    "button": {
+      "end_mowing": {
+        "name": "Διακοπή κουρέματος"
+      },
+      "refresh_state": {
+        "name": "Ανανέωση κατάστασης"
+      },
+      "trim_edges": {
+        "name": "Ξάκρισμα άκρων"
+      },
+      "start_debug_capture": {
+        "name": "Έναρξη καταγραφής εντοπισμού σφαλμάτων"
+      },
+      "stop_debug_capture": {
+        "name": "Διακοπή καταγραφής εντοπισμού σφαλμάτων"
+      },
+      "export_debug_capture": {
+        "name": "Εξαγωγή καταγραφής εντοπισμού σφαλμάτων"
+      },
+      "clear_debug_capture": {
+        "name": "Διαγραφή καταγραφών εντοπισμού σφαλμάτων"
+      }
+    }
+  }
+}

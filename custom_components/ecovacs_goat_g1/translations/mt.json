@@ -1,0 +1,235 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Il-kont diġà huwa kkonfigurat",
+      "reauth_successful": "L-awtentikazzjoni mill-ġdid irnexxiet"
+    },
+    "error": {
+      "cannot_connect": "Il-konnessjoni falliet",
+      "invalid_auth": "Awtentikazzjoni mhux valida",
+      "invalid_verification_code": "Il-kodiċi ta' verifika mhux validu jew skada.",
+      "unknown": "Żball mhux mistenni",
+      "no_mower": "Ma nstab l-ebda robot GOAT fuq dan il-kont tal-ECOVACS.",
+      "invalid_name": "Daħħal isem."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "name": "Isem",
+          "country": "Pajjiż",
+          "password": "Password",
+          "username": "Isem tal-utent"
+        }
+      },
+      "device_verification": {
+        "data": {
+          "verification_code": "Kodiċi ta' verifika"
+        },
+        "description": "Daħħal il-kodiċi ta' verifika li l-ECOVACS bagħtet lil {username} biex tikkonferma lil Home Assistant bħala apparat fdat."
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Password"
+        },
+        "description": "Daħħal il-password tal-ECOVACS ta' {username} biex terġa' tgħaqqad l-integrazzjoni."
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "reauth_started": "Spiċċa t-tieqa tal-awtentikazzjoni mill-ġdid biex terġa' tgħaqqad il-kont tal-ECOVACS."
+    },
+    "step": {
+      "init": {
+        "title": "Ecovacs GOAT G1",
+        "description": "Ibdel is-settings tar-reġistrazzjoni tad-debug jew ibda login ġdid tal-ECOVACS.",
+        "menu_options": {
+          "configure": "Reġistrazzjoni tad-debug",
+          "reauthenticate": "Erġa' awtentika l-kont"
+        }
+      },
+      "configure": {
+        "description": "{warning}",
+        "data": {
+          "debug_capture_raw_payloads": "Inkludi d-data mhux ipproċessata fir-reġistrazzjonijiet tad-debug",
+          "debug_capture_max_duration_minutes": "Tul massimu tar-reġistrazzjoni",
+          "debug_capture_max_size_mb": "Daqs massimu tar-reġistrazzjoni"
+        }
+      },
+      "reauthenticate": {
+        "title": "Erġa' awtentika l-kont",
+        "description": "Dan joħroġ mis-sessjoni tal-ECOVACS maħżuna ta' {username} u jibda login ġdid. Teħtieġ il-password tal-kont, u l-ECOVACS jista' jibgħat kodiċi ta' verifika ġdid bl-email."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Qed jiċċarġja"
+      }
+    },
+    "number": {
+      "cut_direction": {
+        "name": "Direzzjoni tal-qtugħ"
+      },
+      "rain_delay": {
+        "name": "Dewmien wara x-xita"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Livell tal-batterija"
+      },
+      "current_task": {
+        "name": "Kompitu kurrenti",
+        "state": {
+          "mowing": "Ħsad",
+          "edge_mowing": "Ħsad tat-tarf",
+          "trimming": "Trimmjar tat-truf",
+          "zone_mowing": "Ħsad ta' żona"
+        }
+      },
+      "error": {
+        "name": "Żball",
+        "state_attributes": {
+          "description": {
+            "name": "Deskrizzjoni"
+          }
+        }
+      },
+      "lifespan_blade": {
+        "name": "Ħajja tax-xfafar"
+      },
+      "lifespan_lens_brush": {
+        "name": "Ħajja tal-pinzell tal-lenti"
+      },
+      "firmware_version": {
+        "name": "Verżjoni tal-firmware"
+      },
+      "goat_g1_model_line": {
+        "name": "Linja tal-mudelli GOAT"
+      },
+      "lifespan_trimmer_line": {
+        "name": "Ħajja tal-ħajta tat-trimmer"
+      },
+      "lifespan_trimmer_brush": {
+        "name": "Ħajja tal-pinzell tat-trimmer"
+      },
+      "next_scheduled_mow": {
+        "name": "Il-ħsad skedat li jmiss"
+      },
+      "network_ip": {
+        "name": "Indirizz IP"
+      },
+      "network_rssi": {
+        "name": "Sinjal Wi-Fi"
+      },
+      "network_ssid": {
+        "name": "SSID Wi-Fi"
+      },
+      "live_map": {
+        "name": "Mappa diretta"
+      },
+      "debug_capture": {
+        "name": "Reġistrazzjoni tad-debug",
+        "state_attributes": {
+          "active_session": {
+            "name": "Sessjoni attiva"
+          },
+          "retained_sessions": {
+            "name": "Sessjonijiet miżmuma"
+          },
+          "latest_download_url": {
+            "name": "L-aħħar URL tat-tniżżil"
+          },
+          "latest_export_session": {
+            "name": "L-aħħar sessjoni esportata"
+          }
+        }
+      },
+      "stats_area": {
+        "name": "Erja maħsuda"
+      },
+      "stats_job_area": {
+        "name": "Erja tal-ħsad"
+      },
+      "stats_progress": {
+        "name": "Progress tal-ħsad"
+      },
+      "stats_time": {
+        "name": "Tul tal-ħsad"
+      },
+      "total_stats_area": {
+        "name": "Erja totali maħsuda"
+      },
+      "total_stats_cleanings": {
+        "name": "Ħsad totali"
+      },
+      "total_stats_time": {
+        "name": "Tul totali tal-ħsad"
+      }
+    },
+    "select": {
+      "mowing_efficiency": {
+        "name": "Effiċjenza tal-ħsad"
+      },
+      "obstacle_avoidance": {
+        "name": "Evitar tal-ostakli"
+      }
+    },
+    "switch": {
+      "ai_recognition": {
+        "name": "Rikonoxximent bl-AI"
+      },
+      "animal_protection": {
+        "name": "Protezzjoni tal-annimali"
+      },
+      "border_switch": {
+        "name": "Ħsad tat-tarf"
+      },
+      "cross_map_border_warning": {
+        "name": "Twissija tal-limitu tal-mappa"
+      },
+      "move_up_warning": {
+        "name": "Twissija ta' rfigħ"
+      },
+      "rain_sensor": {
+        "name": "Sensur tax-xita"
+      },
+      "safer_mode": {
+        "name": "Modalità sigura"
+      }
+    },
+    "time": {
+      "animal_protection_end": {
+        "name": "Tmiem tal-protezzjoni tal-annimali"
+      },
+      "animal_protection_start": {
+        "name": "Bidu tal-protezzjoni tal-annimali"
+      }
+    },
+    "button": {
+      "end_mowing": {
+        "name": "Waqqaf il-ħsad"
+      },
+      "refresh_state": {
+        "name": "Aġġorna l-istat"
+      },
+      "trim_edges": {
+        "name": "Ittrimmja t-truf"
+      },
+      "start_debug_capture": {
+        "name": "Ibda r-reġistrazzjoni tad-debug"
+      },
+      "stop_debug_capture": {
+        "name": "Waqqaf ir-reġistrazzjoni tad-debug"
+      },
+      "export_debug_capture": {
+        "name": "Esporta r-reġistrazzjoni tad-debug"
+      },
+      "clear_debug_capture": {
+        "name": "Ħassar ir-reġistrazzjonijiet tad-debug"
+      }
+    }
+  }
+}

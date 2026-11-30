@@ -1,0 +1,235 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Račun je že nastavljen",
+      "reauth_successful": "Ponovna prijava je uspela"
+    },
+    "error": {
+      "cannot_connect": "Povezava ni uspela",
+      "invalid_auth": "Neveljavna prijava",
+      "invalid_verification_code": "Potrditvena koda je neveljavna ali je potekla.",
+      "unknown": "Nepričakovana napaka",
+      "no_mower": "Na tem računu ECOVACS ni bila najdena kosilnica GOAT.",
+      "invalid_name": "Vnesite ime."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "name": "Ime",
+          "country": "Država",
+          "password": "Geslo",
+          "username": "Uporabniško ime"
+        }
+      },
+      "device_verification": {
+        "data": {
+          "verification_code": "Potrditvena koda"
+        },
+        "description": "Vnesite potrditveno kodo, ki jo je ECOVACS poslal na {username}, da potrdite Home Assistant kot zaupanja vredno napravo."
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Geslo"
+        },
+        "description": "Vnesite geslo ECOVACS za {username}, da znova povežete integracijo."
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "reauth_started": "Dokončajte okno ponovne prijave, da znova povežete račun ECOVACS."
+    },
+    "step": {
+      "init": {
+        "title": "Ecovacs GOAT G1",
+        "description": "Spremenite nastavitve zapisa za odpravljanje napak ali začnite novo prijavo ECOVACS.",
+        "menu_options": {
+          "configure": "Zapis za odpravljanje napak",
+          "reauthenticate": "Znova prijavi račun"
+        }
+      },
+      "configure": {
+        "description": "{warning}",
+        "data": {
+          "debug_capture_raw_payloads": "V zapise za odpravljanje napak vključi neobdelane podatke",
+          "debug_capture_max_duration_minutes": "Najdaljše trajanje zapisa",
+          "debug_capture_max_size_mb": "Največja velikost zapisa"
+        }
+      },
+      "reauthenticate": {
+        "title": "Znova prijavi račun",
+        "description": "S tem se odjavi shranjena seja ECOVACS za {username} in začne nova prijava. Potrebno je geslo računa, ECOVACS pa lahko po e-pošti pošlje novo potrditveno kodo."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Polnjenje"
+      }
+    },
+    "number": {
+      "cut_direction": {
+        "name": "Smer košnje"
+      },
+      "rain_delay": {
+        "name": "Zakasnitev po dežju"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Raven baterije"
+      },
+      "current_task": {
+        "name": "Trenutno opravilo",
+        "state": {
+          "mowing": "Košnja",
+          "edge_mowing": "Košnja roba",
+          "trimming": "Obrezovanje robov",
+          "zone_mowing": "Košnja območja"
+        }
+      },
+      "error": {
+        "name": "Napaka",
+        "state_attributes": {
+          "description": {
+            "name": "Opis"
+          }
+        }
+      },
+      "lifespan_blade": {
+        "name": "Življenjska doba rezil"
+      },
+      "lifespan_lens_brush": {
+        "name": "Življenjska doba ščetke leče"
+      },
+      "firmware_version": {
+        "name": "Različica vdelane programske opreme"
+      },
+      "goat_g1_model_line": {
+        "name": "Linija modelov GOAT"
+      },
+      "lifespan_trimmer_line": {
+        "name": "Življenjska doba nitke obrezovalnika"
+      },
+      "lifespan_trimmer_brush": {
+        "name": "Življenjska doba ščetke obrezovalnika"
+      },
+      "next_scheduled_mow": {
+        "name": "Naslednja načrtovana košnja"
+      },
+      "network_ip": {
+        "name": "Naslov IP"
+      },
+      "network_rssi": {
+        "name": "Signal Wi-Fi"
+      },
+      "network_ssid": {
+        "name": "SSID Wi-Fi"
+      },
+      "live_map": {
+        "name": "Zemljevid v živo"
+      },
+      "debug_capture": {
+        "name": "Zapis za odpravljanje napak",
+        "state_attributes": {
+          "active_session": {
+            "name": "Dejavna seja"
+          },
+          "retained_sessions": {
+            "name": "Ohranjene seje"
+          },
+          "latest_download_url": {
+            "name": "Zadnji naslov URL za prenos"
+          },
+          "latest_export_session": {
+            "name": "Zadnja izvožena seja"
+          }
+        }
+      },
+      "stats_area": {
+        "name": "Pokošena površina"
+      },
+      "stats_job_area": {
+        "name": "Površina košnje"
+      },
+      "stats_progress": {
+        "name": "Napredek košnje"
+      },
+      "stats_time": {
+        "name": "Trajanje košnje"
+      },
+      "total_stats_area": {
+        "name": "Skupna pokošena površina"
+      },
+      "total_stats_cleanings": {
+        "name": "Skupno število košenj"
+      },
+      "total_stats_time": {
+        "name": "Skupno trajanje košnje"
+      }
+    },
+    "select": {
+      "mowing_efficiency": {
+        "name": "Učinkovitost košnje"
+      },
+      "obstacle_avoidance": {
+        "name": "Izogibanje oviram"
+      }
+    },
+    "switch": {
+      "ai_recognition": {
+        "name": "Prepoznavanje z UI"
+      },
+      "animal_protection": {
+        "name": "Zaščita živali"
+      },
+      "border_switch": {
+        "name": "Košnja roba"
+      },
+      "cross_map_border_warning": {
+        "name": "Opozorilo o meji zemljevida"
+      },
+      "move_up_warning": {
+        "name": "Opozorilo o dvigu"
+      },
+      "rain_sensor": {
+        "name": "Senzor za dež"
+      },
+      "safer_mode": {
+        "name": "Varni način"
+      }
+    },
+    "time": {
+      "animal_protection_end": {
+        "name": "Konec zaščite živali"
+      },
+      "animal_protection_start": {
+        "name": "Začetek zaščite živali"
+      }
+    },
+    "button": {
+      "end_mowing": {
+        "name": "Ustavi košnjo"
+      },
+      "refresh_state": {
+        "name": "Osveži stanje"
+      },
+      "trim_edges": {
+        "name": "Obreži robove"
+      },
+      "start_debug_capture": {
+        "name": "Začni zapis za odpravljanje napak"
+      },
+      "stop_debug_capture": {
+        "name": "Ustavi zapis za odpravljanje napak"
+      },
+      "export_debug_capture": {
+        "name": "Izvozi zapis za odpravljanje napak"
+      },
+      "clear_debug_capture": {
+        "name": "Počisti zapise za odpravljanje napak"
+      }
+    }
+  }
+}

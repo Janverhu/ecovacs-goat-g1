@@ -24,6 +24,9 @@ class EcovacsMowerEntity(CoordinatorEntity[MowerCoordinator]):
         """Initialize the entity."""
         super().__init__(coordinator)
         self._attr_unique_id = entity_unique_id(coordinator, key)
+        # Names and sensor states come from translations/<lang>.json. The
+        # description name stays as the English fallback.
+        self._attr_translation_key = key
 
     @property
     def device_info(self) -> DeviceInfo:

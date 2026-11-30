@@ -1,0 +1,235 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Konts jau ir iestatīts",
+      "reauth_successful": "Atkārtota pieteikšanās izdevās"
+    },
+    "error": {
+      "cannot_connect": "Neizdevās izveidot savienojumu",
+      "invalid_auth": "Nederīga pieteikšanās",
+      "invalid_verification_code": "Verifikācijas kods ir nederīgs vai tam beidzies derīgums.",
+      "unknown": "Negaidīta kļūda",
+      "no_mower": "Šajā ECOVACS kontā netika atrasts GOAT pļāvējs.",
+      "invalid_name": "Ievadiet nosaukumu."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "name": "Nosaukums",
+          "country": "Valsts",
+          "password": "Parole",
+          "username": "Lietotājvārds"
+        }
+      },
+      "device_verification": {
+        "data": {
+          "verification_code": "Verifikācijas kods"
+        },
+        "description": "Ievadiet verifikācijas kodu, ko ECOVACS nosūtīja uz {username}, lai apstiprinātu Home Assistant kā uzticamu ierīci."
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Parole"
+        },
+        "description": "Ievadiet ECOVACS paroli lietotājam {username}, lai atkārtoti pievienotu integrāciju."
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "reauth_started": "Pabeidziet atkārtotas pieteikšanās logu, lai atkārtoti pievienotu ECOVACS kontu."
+    },
+    "step": {
+      "init": {
+        "title": "Ecovacs GOAT G1",
+        "description": "Mainiet atkļūdošanas ieraksta iestatījumus vai sāciet jaunu ECOVACS pieteikšanos.",
+        "menu_options": {
+          "configure": "Atkļūdošanas ieraksts",
+          "reauthenticate": "Pieteikties kontā vēlreiz"
+        }
+      },
+      "configure": {
+        "description": "{warning}",
+        "data": {
+          "debug_capture_raw_payloads": "Atkļūdošanas ierakstos iekļaut neapstrādātus datus",
+          "debug_capture_max_duration_minutes": "Maksimālais ieraksta ilgums",
+          "debug_capture_max_size_mb": "Maksimālais ieraksta lielums"
+        }
+      },
+      "reauthenticate": {
+        "title": "Pieteikties kontā vēlreiz",
+        "description": "Tādējādi tiek atteikta saglabātā ECOVACS sesija lietotājam {username} un sākta jauna pieteikšanās. Nepieciešama konta parole, un ECOVACS var nosūtīt jaunu verifikācijas kodu e-pastā."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Uzlāde"
+      }
+    },
+    "number": {
+      "cut_direction": {
+        "name": "Pļaušanas virziens"
+      },
+      "rain_delay": {
+        "name": "Aizkave pēc lietus"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Akumulatora līmenis"
+      },
+      "current_task": {
+        "name": "Pašreizējais uzdevums",
+        "state": {
+          "mowing": "Pļaušana",
+          "edge_mowing": "Malas pļaušana",
+          "trimming": "Malu apgriešana",
+          "zone_mowing": "Zonas pļaušana"
+        }
+      },
+      "error": {
+        "name": "Kļūda",
+        "state_attributes": {
+          "description": {
+            "name": "Apraksts"
+          }
+        }
+      },
+      "lifespan_blade": {
+        "name": "Asmeņu kalpošanas laiks"
+      },
+      "lifespan_lens_brush": {
+        "name": "Objektīva birstes kalpošanas laiks"
+      },
+      "firmware_version": {
+        "name": "Aparātprogrammatūras versija"
+      },
+      "goat_g1_model_line": {
+        "name": "GOAT modeļu līnija"
+      },
+      "lifespan_trimmer_line": {
+        "name": "Trimmera auklas kalpošanas laiks"
+      },
+      "lifespan_trimmer_brush": {
+        "name": "Trimmera birstes kalpošanas laiks"
+      },
+      "next_scheduled_mow": {
+        "name": "Nākamā ieplānotā pļaušana"
+      },
+      "network_ip": {
+        "name": "IP adrese"
+      },
+      "network_rssi": {
+        "name": "Wi-Fi signāls"
+      },
+      "network_ssid": {
+        "name": "Wi-Fi SSID"
+      },
+      "live_map": {
+        "name": "Tiešraides karte"
+      },
+      "debug_capture": {
+        "name": "Atkļūdošanas ieraksts",
+        "state_attributes": {
+          "active_session": {
+            "name": "Aktīvā sesija"
+          },
+          "retained_sessions": {
+            "name": "Saglabātās sesijas"
+          },
+          "latest_download_url": {
+            "name": "Pēdējais lejupielādes URL"
+          },
+          "latest_export_session": {
+            "name": "Pēdējā eksportētā sesija"
+          }
+        }
+      },
+      "stats_area": {
+        "name": "Nopļautā platība"
+      },
+      "stats_job_area": {
+        "name": "Pļaušanas platība"
+      },
+      "stats_progress": {
+        "name": "Pļaušanas progress"
+      },
+      "stats_time": {
+        "name": "Pļaušanas ilgums"
+      },
+      "total_stats_area": {
+        "name": "Kopējā nopļautā platība"
+      },
+      "total_stats_cleanings": {
+        "name": "Pļaušanas reižu skaits"
+      },
+      "total_stats_time": {
+        "name": "Kopējais pļaušanas ilgums"
+      }
+    },
+    "select": {
+      "mowing_efficiency": {
+        "name": "Pļaušanas efektivitāte"
+      },
+      "obstacle_avoidance": {
+        "name": "Šķēršļu apiešana"
+      }
+    },
+    "switch": {
+      "ai_recognition": {
+        "name": "MI atpazīšana"
+      },
+      "animal_protection": {
+        "name": "Dzīvnieku aizsardzība"
+      },
+      "border_switch": {
+        "name": "Malas pļaušana"
+      },
+      "cross_map_border_warning": {
+        "name": "Brīdinājums par kartes robežu"
+      },
+      "move_up_warning": {
+        "name": "Brīdinājums par pacelšanu"
+      },
+      "rain_sensor": {
+        "name": "Lietus sensors"
+      },
+      "safer_mode": {
+        "name": "Drošais režīms"
+      }
+    },
+    "time": {
+      "animal_protection_end": {
+        "name": "Dzīvnieku aizsardzības beigas"
+      },
+      "animal_protection_start": {
+        "name": "Dzīvnieku aizsardzības sākums"
+      }
+    },
+    "button": {
+      "end_mowing": {
+        "name": "Apturēt pļaušanu"
+      },
+      "refresh_state": {
+        "name": "Atsvaidzināt stāvokli"
+      },
+      "trim_edges": {
+        "name": "Apgriezt malas"
+      },
+      "start_debug_capture": {
+        "name": "Sākt atkļūdošanas ierakstu"
+      },
+      "stop_debug_capture": {
+        "name": "Apturēt atkļūdošanas ierakstu"
+      },
+      "export_debug_capture": {
+        "name": "Eksportēt atkļūdošanas ierakstu"
+      },
+      "clear_debug_capture": {
+        "name": "Notīrīt atkļūdošanas ierakstus"
+      }
+    }
+  }
+}

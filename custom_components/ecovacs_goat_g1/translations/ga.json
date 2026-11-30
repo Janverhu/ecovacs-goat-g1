@@ -1,0 +1,235 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Tá an cuntas socraithe cheana",
+      "reauth_successful": "D'éirigh leis an athfhíordheimhniú"
+    },
+    "error": {
+      "cannot_connect": "Theip ar an nasc",
+      "invalid_auth": "Fíordheimhniú neamhbhailí",
+      "invalid_verification_code": "Tá an cód fíoraithe neamhbhailí nó imithe in éag.",
+      "unknown": "Earráid gan choinne",
+      "no_mower": "Níor aimsíodh aon lomairé GOAT ar an gcuntas ECOVACS seo.",
+      "invalid_name": "Cuir ainm isteach."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "name": "Ainm",
+          "country": "Tír",
+          "password": "Pasfhocal",
+          "username": "Ainm úsáideora"
+        }
+      },
+      "device_verification": {
+        "data": {
+          "verification_code": "Cód fíoraithe"
+        },
+        "description": "Cuir isteach an cód fíoraithe a sheol ECOVACS chuig {username} chun Home Assistant a dheimhniú mar ghléas iontaofa."
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Pasfhocal"
+        },
+        "description": "Cuir isteach pasfhocal ECOVACS {username} chun an comhtháthú a nascadh arís."
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "reauth_started": "Críochnaigh an fhuinneog athfhíordheimhnithe chun an cuntas ECOVACS a nascadh arís."
+    },
+    "step": {
+      "init": {
+        "title": "Ecovacs GOAT G1",
+        "description": "Athraigh socruithe an taifeadta dífhabhtaithe nó cuir tús le logáil isteach nua ECOVACS.",
+        "menu_options": {
+          "configure": "Taifead dífhabhtaithe",
+          "reauthenticate": "Fíordheimhnigh an cuntas arís"
+        }
+      },
+      "configure": {
+        "description": "{warning}",
+        "data": {
+          "debug_capture_raw_payloads": "Cuir sonraí amha san áireamh i dtaifid dífhabhtaithe",
+          "debug_capture_max_duration_minutes": "Uasfhad an taifeadta",
+          "debug_capture_max_size_mb": "Uasmhéid an taifeadta"
+        }
+      },
+      "reauthenticate": {
+        "title": "Fíordheimhnigh an cuntas arís",
+        "description": "Logálann sé seo amach an seisiún ECOVACS atá sábháilte do {username} agus cuireann sé tús le logáil isteach nua. Tá pasfhocal an chuntais ag teastáil, agus féadfaidh ECOVACS cód fíoraithe nua a sheoladh ar ríomhphost."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Ag luchtú"
+      }
+    },
+    "number": {
+      "cut_direction": {
+        "name": "Treo gearrtha"
+      },
+      "rain_delay": {
+        "name": "Moill tar éis báistí"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Leibhéal na ceallra"
+      },
+      "current_task": {
+        "name": "Tasc reatha",
+        "state": {
+          "mowing": "Ag lomairt",
+          "edge_mowing": "Lomairt na ciumhaise",
+          "trimming": "Bearradh na n-imill",
+          "zone_mowing": "Lomairt crios"
+        }
+      },
+      "error": {
+        "name": "Earráid",
+        "state_attributes": {
+          "description": {
+            "name": "Cur síos"
+          }
+        }
+      },
+      "lifespan_blade": {
+        "name": "Saolré na lann"
+      },
+      "lifespan_lens_brush": {
+        "name": "Saolré scuab an lionsa"
+      },
+      "firmware_version": {
+        "name": "Leagan na dochtearraí"
+      },
+      "goat_g1_model_line": {
+        "name": "Líne samhlacha GOAT"
+      },
+      "lifespan_trimmer_line": {
+        "name": "Saolré sreang an bhearrthóra"
+      },
+      "lifespan_trimmer_brush": {
+        "name": "Saolré scuab an bhearrthóra"
+      },
+      "next_scheduled_mow": {
+        "name": "An chéad lomairt sceidealaithe eile"
+      },
+      "network_ip": {
+        "name": "Seoladh IP"
+      },
+      "network_rssi": {
+        "name": "Comhartha Wi-Fi"
+      },
+      "network_ssid": {
+        "name": "SSID Wi-Fi"
+      },
+      "live_map": {
+        "name": "Léarscáil bheo"
+      },
+      "debug_capture": {
+        "name": "Taifead dífhabhtaithe",
+        "state_attributes": {
+          "active_session": {
+            "name": "Seisiún gníomhach"
+          },
+          "retained_sessions": {
+            "name": "Seisiúin choinnithe"
+          },
+          "latest_download_url": {
+            "name": "An URL íoslódála is déanaí"
+          },
+          "latest_export_session": {
+            "name": "An seisiún easpórtáilte is déanaí"
+          }
+        }
+      },
+      "stats_area": {
+        "name": "Achar lomairthe"
+      },
+      "stats_job_area": {
+        "name": "Achar lomairte"
+      },
+      "stats_progress": {
+        "name": "Dul chun cinn na lomairte"
+      },
+      "stats_time": {
+        "name": "Fad na lomairte"
+      },
+      "total_stats_area": {
+        "name": "Achar lomairthe iomlán"
+      },
+      "total_stats_cleanings": {
+        "name": "Lomairtí iomlána"
+      },
+      "total_stats_time": {
+        "name": "Fad iomlán na lomairte"
+      }
+    },
+    "select": {
+      "mowing_efficiency": {
+        "name": "Éifeachtúlacht lomairte"
+      },
+      "obstacle_avoidance": {
+        "name": "Seachaint constaicí"
+      }
+    },
+    "switch": {
+      "ai_recognition": {
+        "name": "Aithint IS"
+      },
+      "animal_protection": {
+        "name": "Cosaint ainmhithe"
+      },
+      "border_switch": {
+        "name": "Lomairt na ciumhaise"
+      },
+      "cross_map_border_warning": {
+        "name": "Rabhadh teorann léarscáile"
+      },
+      "move_up_warning": {
+        "name": "Rabhadh ardaithe"
+      },
+      "rain_sensor": {
+        "name": "Braiteoir báistí"
+      },
+      "safer_mode": {
+        "name": "Mód sábháilte"
+      }
+    },
+    "time": {
+      "animal_protection_end": {
+        "name": "Deireadh na cosanta ainmhithe"
+      },
+      "animal_protection_start": {
+        "name": "Tús na cosanta ainmhithe"
+      }
+    },
+    "button": {
+      "end_mowing": {
+        "name": "Stop an lomairt"
+      },
+      "refresh_state": {
+        "name": "Athnuaigh an staid"
+      },
+      "trim_edges": {
+        "name": "Bearr na himill"
+      },
+      "start_debug_capture": {
+        "name": "Cuir tús leis an taifead dífhabhtaithe"
+      },
+      "stop_debug_capture": {
+        "name": "Stop an taifead dífhabhtaithe"
+      },
+      "export_debug_capture": {
+        "name": "Easpórtáil an taifead dífhabhtaithe"
+      },
+      "clear_debug_capture": {
+        "name": "Glan na taifid dífhabhtaithe"
+      }
+    }
+  }
+}

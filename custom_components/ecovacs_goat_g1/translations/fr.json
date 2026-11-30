@@ -1,0 +1,235 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Le compte est déjà configuré",
+      "reauth_successful": "La reconnexion a réussi"
+    },
+    "error": {
+      "cannot_connect": "Connexion impossible",
+      "invalid_auth": "Authentification incorrecte",
+      "invalid_verification_code": "Le code de vérification est incorrect ou a expiré.",
+      "unknown": "Erreur inattendue",
+      "no_mower": "Aucune tondeuse GOAT n'a été trouvée sur ce compte ECOVACS.",
+      "invalid_name": "Saisissez un nom."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "name": "Nom",
+          "country": "Pays",
+          "password": "Mot de passe",
+          "username": "Nom d'utilisateur"
+        }
+      },
+      "device_verification": {
+        "data": {
+          "verification_code": "Code de vérification"
+        },
+        "description": "Saisissez le code de vérification qu'ECOVACS a envoyé à {username} pour confirmer Home Assistant comme appareil de confiance."
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Mot de passe"
+        },
+        "description": "Saisissez le mot de passe ECOVACS de {username} pour reconnecter l'intégration."
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "reauth_started": "Terminez la fenêtre de reconnexion pour reconnecter le compte ECOVACS."
+    },
+    "step": {
+      "init": {
+        "title": "Ecovacs GOAT G1",
+        "description": "Modifiez l'enregistrement de débogage ou démarrez une nouvelle connexion ECOVACS.",
+        "menu_options": {
+          "configure": "Enregistrement de débogage",
+          "reauthenticate": "Reconnecter le compte"
+        }
+      },
+      "configure": {
+        "description": "{warning}",
+        "data": {
+          "debug_capture_raw_payloads": "Inclure les données brutes dans les enregistrements de débogage",
+          "debug_capture_max_duration_minutes": "Durée maximale de l'enregistrement",
+          "debug_capture_max_size_mb": "Taille maximale de l'enregistrement"
+        }
+      },
+      "reauthenticate": {
+        "title": "Reconnecter le compte",
+        "description": "Cela déconnecte la session ECOVACS enregistrée de {username} et démarre une nouvelle connexion. Le mot de passe du compte est nécessaire, et ECOVACS peut envoyer un nouveau code de vérification par e-mail."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "En charge"
+      }
+    },
+    "number": {
+      "cut_direction": {
+        "name": "Sens de coupe"
+      },
+      "rain_delay": {
+        "name": "Délai après la pluie"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Niveau de batterie"
+      },
+      "current_task": {
+        "name": "Tâche en cours",
+        "state": {
+          "mowing": "Tonte",
+          "edge_mowing": "Tonte des bordures",
+          "trimming": "Découpe des bordures",
+          "zone_mowing": "Tonte d'une zone"
+        }
+      },
+      "error": {
+        "name": "Erreur",
+        "state_attributes": {
+          "description": {
+            "name": "Description"
+          }
+        }
+      },
+      "lifespan_blade": {
+        "name": "Durée de vie des lames"
+      },
+      "lifespan_lens_brush": {
+        "name": "Durée de vie de la brosse de l'objectif"
+      },
+      "firmware_version": {
+        "name": "Version du micrologiciel"
+      },
+      "goat_g1_model_line": {
+        "name": "Gamme GOAT"
+      },
+      "lifespan_trimmer_line": {
+        "name": "Durée de vie du fil de coupe-bordure"
+      },
+      "lifespan_trimmer_brush": {
+        "name": "Durée de vie de la brosse de coupe-bordure"
+      },
+      "next_scheduled_mow": {
+        "name": "Prochaine tonte planifiée"
+      },
+      "network_ip": {
+        "name": "Adresse IP"
+      },
+      "network_rssi": {
+        "name": "Signal Wi-Fi"
+      },
+      "network_ssid": {
+        "name": "SSID Wi-Fi"
+      },
+      "live_map": {
+        "name": "Carte en direct"
+      },
+      "debug_capture": {
+        "name": "Enregistrement de débogage",
+        "state_attributes": {
+          "active_session": {
+            "name": "Session active"
+          },
+          "retained_sessions": {
+            "name": "Sessions conservées"
+          },
+          "latest_download_url": {
+            "name": "Dernière URL de téléchargement"
+          },
+          "latest_export_session": {
+            "name": "Dernière session exportée"
+          }
+        }
+      },
+      "stats_area": {
+        "name": "Surface tondue"
+      },
+      "stats_job_area": {
+        "name": "Surface à tondre"
+      },
+      "stats_progress": {
+        "name": "Progression de la tonte"
+      },
+      "stats_time": {
+        "name": "Durée de tonte"
+      },
+      "total_stats_area": {
+        "name": "Surface totale tondue"
+      },
+      "total_stats_cleanings": {
+        "name": "Nombre total de tontes"
+      },
+      "total_stats_time": {
+        "name": "Durée totale de tonte"
+      }
+    },
+    "select": {
+      "mowing_efficiency": {
+        "name": "Efficacité de tonte"
+      },
+      "obstacle_avoidance": {
+        "name": "Évitement d'obstacles"
+      }
+    },
+    "switch": {
+      "ai_recognition": {
+        "name": "Reconnaissance IA"
+      },
+      "animal_protection": {
+        "name": "Protection des animaux"
+      },
+      "border_switch": {
+        "name": "Tonte des bordures"
+      },
+      "cross_map_border_warning": {
+        "name": "Alerte de limite de carte"
+      },
+      "move_up_warning": {
+        "name": "Alerte de soulèvement"
+      },
+      "rain_sensor": {
+        "name": "Capteur de pluie"
+      },
+      "safer_mode": {
+        "name": "Mode sécurisé"
+      }
+    },
+    "time": {
+      "animal_protection_end": {
+        "name": "Fin de la protection des animaux"
+      },
+      "animal_protection_start": {
+        "name": "Début de la protection des animaux"
+      }
+    },
+    "button": {
+      "end_mowing": {
+        "name": "Arrêter la tonte"
+      },
+      "refresh_state": {
+        "name": "Actualiser l'état"
+      },
+      "trim_edges": {
+        "name": "Couper les bordures"
+      },
+      "start_debug_capture": {
+        "name": "Démarrer l'enregistrement de débogage"
+      },
+      "stop_debug_capture": {
+        "name": "Arrêter l'enregistrement de débogage"
+      },
+      "export_debug_capture": {
+        "name": "Exporter l'enregistrement de débogage"
+      },
+      "clear_debug_capture": {
+        "name": "Effacer les enregistrements de débogage"
+      }
+    }
+  }
+}

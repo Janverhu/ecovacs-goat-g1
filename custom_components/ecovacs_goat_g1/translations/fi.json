@@ -1,0 +1,235 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Tili on jo määritetty",
+      "reauth_successful": "Uudelleenkirjautuminen onnistui"
+    },
+    "error": {
+      "cannot_connect": "Yhteys epäonnistui",
+      "invalid_auth": "Virheellinen kirjautuminen",
+      "invalid_verification_code": "Vahvistuskoodi on virheellinen tai vanhentunut.",
+      "unknown": "Odottamaton virhe",
+      "no_mower": "Tältä ECOVACS-tililtä ei löytynyt GOAT-leikkuria.",
+      "invalid_name": "Kirjoita nimi."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "name": "Nimi",
+          "country": "Maa",
+          "password": "Salasana",
+          "username": "Käyttäjätunnus"
+        }
+      },
+      "device_verification": {
+        "data": {
+          "verification_code": "Vahvistuskoodi"
+        },
+        "description": "Kirjoita vahvistuskoodi, jonka ECOVACS lähetti osoitteeseen {username}, jotta Home Assistant vahvistetaan luotetuksi laitteeksi."
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Salasana"
+        },
+        "description": "Kirjoita käyttäjän {username} ECOVACS-salasana, jotta integraatio yhdistetään uudelleen."
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "reauth_started": "Viimeistele uudelleenkirjautumisikkuna, jotta ECOVACS-tili yhdistetään uudelleen."
+    },
+    "step": {
+      "init": {
+        "title": "Ecovacs GOAT G1",
+        "description": "Muuta vianjäljitystallenteen asetuksia tai aloita uusi ECOVACS-kirjautuminen.",
+        "menu_options": {
+          "configure": "Vianjäljitystallenne",
+          "reauthenticate": "Kirjaudu tilille uudelleen"
+        }
+      },
+      "configure": {
+        "description": "{warning}",
+        "data": {
+          "debug_capture_raw_payloads": "Sisällytä raakadata vianjäljitystallenteisiin",
+          "debug_capture_max_duration_minutes": "Tallenteen enimmäiskesto",
+          "debug_capture_max_size_mb": "Tallenteen enimmäiskoko"
+        }
+      },
+      "reauthenticate": {
+        "title": "Kirjaudu tilille uudelleen",
+        "description": "Tämä kirjaa ulos tallennetun ECOVACS-istunnon käyttäjältä {username} ja aloittaa uuden kirjautumisen. Tarvitset tilin salasanan, ja ECOVACS voi lähettää uuden vahvistuskoodin sähköpostitse."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Latautuu"
+      }
+    },
+    "number": {
+      "cut_direction": {
+        "name": "Leikkuusuunta"
+      },
+      "rain_delay": {
+        "name": "Viive sateen jälkeen"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Akun varaustaso"
+      },
+      "current_task": {
+        "name": "Nykyinen tehtävä",
+        "state": {
+          "mowing": "Leikkaa",
+          "edge_mowing": "Reunan leikkuu",
+          "trimming": "Reunojen viimeistely",
+          "zone_mowing": "Alueen leikkuu"
+        }
+      },
+      "error": {
+        "name": "Virhe",
+        "state_attributes": {
+          "description": {
+            "name": "Kuvaus"
+          }
+        }
+      },
+      "lifespan_blade": {
+        "name": "Terien käyttöikä"
+      },
+      "lifespan_lens_brush": {
+        "name": "Linssiharjan käyttöikä"
+      },
+      "firmware_version": {
+        "name": "Laiteohjelmiston versio"
+      },
+      "goat_g1_model_line": {
+        "name": "GOAT-mallisarja"
+      },
+      "lifespan_trimmer_line": {
+        "name": "Viimeistelijän siiman käyttöikä"
+      },
+      "lifespan_trimmer_brush": {
+        "name": "Viimeistelijän harjan käyttöikä"
+      },
+      "next_scheduled_mow": {
+        "name": "Seuraava ajastettu leikkuu"
+      },
+      "network_ip": {
+        "name": "IP-osoite"
+      },
+      "network_rssi": {
+        "name": "Wi-Fi-signaali"
+      },
+      "network_ssid": {
+        "name": "Wi-Fi-SSID"
+      },
+      "live_map": {
+        "name": "Live-kartta"
+      },
+      "debug_capture": {
+        "name": "Vianjäljitystallenne",
+        "state_attributes": {
+          "active_session": {
+            "name": "Aktiivinen istunto"
+          },
+          "retained_sessions": {
+            "name": "Säilytetyt istunnot"
+          },
+          "latest_download_url": {
+            "name": "Viimeisin latausosoite"
+          },
+          "latest_export_session": {
+            "name": "Viimeisin viety istunto"
+          }
+        }
+      },
+      "stats_area": {
+        "name": "Leikattu ala"
+      },
+      "stats_job_area": {
+        "name": "Leikkuuala"
+      },
+      "stats_progress": {
+        "name": "Leikkuun eteneminen"
+      },
+      "stats_time": {
+        "name": "Leikkuun kesto"
+      },
+      "total_stats_area": {
+        "name": "Leikattu ala yhteensä"
+      },
+      "total_stats_cleanings": {
+        "name": "Leikkuukerrat yhteensä"
+      },
+      "total_stats_time": {
+        "name": "Leikkuuaika yhteensä"
+      }
+    },
+    "select": {
+      "mowing_efficiency": {
+        "name": "Leikkuutehokkuus"
+      },
+      "obstacle_avoidance": {
+        "name": "Esteiden väistö"
+      }
+    },
+    "switch": {
+      "ai_recognition": {
+        "name": "Tekoälytunnistus"
+      },
+      "animal_protection": {
+        "name": "Eläintensuojelu"
+      },
+      "border_switch": {
+        "name": "Reunan leikkuu"
+      },
+      "cross_map_border_warning": {
+        "name": "Varoitus kartan rajasta"
+      },
+      "move_up_warning": {
+        "name": "Nostovaroitus"
+      },
+      "rain_sensor": {
+        "name": "Sadeanturi"
+      },
+      "safer_mode": {
+        "name": "Turvatila"
+      }
+    },
+    "time": {
+      "animal_protection_end": {
+        "name": "Eläintensuojelun loppu"
+      },
+      "animal_protection_start": {
+        "name": "Eläintensuojelun alku"
+      }
+    },
+    "button": {
+      "end_mowing": {
+        "name": "Pysäytä leikkuu"
+      },
+      "refresh_state": {
+        "name": "Päivitä tila"
+      },
+      "trim_edges": {
+        "name": "Viimeistele reunat"
+      },
+      "start_debug_capture": {
+        "name": "Aloita vianjäljitystallenne"
+      },
+      "stop_debug_capture": {
+        "name": "Pysäytä vianjäljitystallenne"
+      },
+      "export_debug_capture": {
+        "name": "Vie vianjäljitystallenne"
+      },
+      "clear_debug_capture": {
+        "name": "Tyhjennä vianjäljitystallenteet"
+      }
+    }
+  }
+}

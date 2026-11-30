@@ -1,0 +1,235 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Акаунтът вече е настроен",
+      "reauth_successful": "Повторното влизане е успешно"
+    },
+    "error": {
+      "cannot_connect": "Връзката не успя",
+      "invalid_auth": "Невалидно влизане",
+      "invalid_verification_code": "Кодът за проверка е невалиден или е изтекъл.",
+      "unknown": "Неочаквана грешка",
+      "no_mower": "В този акаунт на ECOVACS не е намерена косачка GOAT.",
+      "invalid_name": "Въведете име."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "name": "Име",
+          "country": "Държава",
+          "password": "Парола",
+          "username": "Потребителско име"
+        }
+      },
+      "device_verification": {
+        "data": {
+          "verification_code": "Код за проверка"
+        },
+        "description": "Въведете кода за проверка, който ECOVACS изпрати до {username}, за да потвърдите Home Assistant като доверено устройство."
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Парола"
+        },
+        "description": "Въведете паролата за ECOVACS на {username}, за да свържете интеграцията отново."
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "reauth_started": "Завършете прозореца за повторно влизане, за да свържете акаунта в ECOVACS."
+    },
+    "step": {
+      "init": {
+        "title": "Ecovacs GOAT G1",
+        "description": "Променете настройките на записа за отстраняване на грешки или започнете ново влизане в ECOVACS.",
+        "menu_options": {
+          "configure": "Запис за отстраняване на грешки",
+          "reauthenticate": "Влезте в акаунта отново"
+        }
+      },
+      "configure": {
+        "description": "{warning}",
+        "data": {
+          "debug_capture_raw_payloads": "Включване на необработени данни в записите за отстраняване на грешки",
+          "debug_capture_max_duration_minutes": "Максимална продължителност на записа",
+          "debug_capture_max_size_mb": "Максимален размер на записа"
+        }
+      },
+      "reauthenticate": {
+        "title": "Влезте в акаунта отново",
+        "description": "Това излиза от запазената сесия на ECOVACS за {username} и започва ново влизане. Нужна е паролата на акаунта и ECOVACS може да изпрати нов код за проверка по имейл."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Зареждане"
+      }
+    },
+    "number": {
+      "cut_direction": {
+        "name": "Посока на косене"
+      },
+      "rain_delay": {
+        "name": "Изчакване след дъжд"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Ниво на батерията"
+      },
+      "current_task": {
+        "name": "Текуща задача",
+        "state": {
+          "mowing": "Косене",
+          "edge_mowing": "Косене на ръба",
+          "trimming": "Подрязване на ръбовете",
+          "zone_mowing": "Косене на зона"
+        }
+      },
+      "error": {
+        "name": "Грешка",
+        "state_attributes": {
+          "description": {
+            "name": "Описание"
+          }
+        }
+      },
+      "lifespan_blade": {
+        "name": "Живот на ножовете"
+      },
+      "lifespan_lens_brush": {
+        "name": "Живот на четката за обектива"
+      },
+      "firmware_version": {
+        "name": "Версия на фърмуера"
+      },
+      "goat_g1_model_line": {
+        "name": "Серия модели GOAT"
+      },
+      "lifespan_trimmer_line": {
+        "name": "Живот на кордата на тримера"
+      },
+      "lifespan_trimmer_brush": {
+        "name": "Живот на четката на тримера"
+      },
+      "next_scheduled_mow": {
+        "name": "Следващо планирано косене"
+      },
+      "network_ip": {
+        "name": "IP адрес"
+      },
+      "network_rssi": {
+        "name": "Сигнал на Wi-Fi"
+      },
+      "network_ssid": {
+        "name": "SSID на Wi-Fi"
+      },
+      "live_map": {
+        "name": "Карта на живо"
+      },
+      "debug_capture": {
+        "name": "Запис за отстраняване на грешки",
+        "state_attributes": {
+          "active_session": {
+            "name": "Активна сесия"
+          },
+          "retained_sessions": {
+            "name": "Запазени сесии"
+          },
+          "latest_download_url": {
+            "name": "Последен адрес за изтегляне"
+          },
+          "latest_export_session": {
+            "name": "Последна експортирана сесия"
+          }
+        }
+      },
+      "stats_area": {
+        "name": "Окосена площ"
+      },
+      "stats_job_area": {
+        "name": "Площ за косене"
+      },
+      "stats_progress": {
+        "name": "Напредък на косенето"
+      },
+      "stats_time": {
+        "name": "Продължителност на косенето"
+      },
+      "total_stats_area": {
+        "name": "Обща окосена площ"
+      },
+      "total_stats_cleanings": {
+        "name": "Общ брой косения"
+      },
+      "total_stats_time": {
+        "name": "Обща продължителност на косенето"
+      }
+    },
+    "select": {
+      "mowing_efficiency": {
+        "name": "Ефективност на косенето"
+      },
+      "obstacle_avoidance": {
+        "name": "Избягване на препятствия"
+      }
+    },
+    "switch": {
+      "ai_recognition": {
+        "name": "Разпознаване с ИИ"
+      },
+      "animal_protection": {
+        "name": "Защита на животните"
+      },
+      "border_switch": {
+        "name": "Косене на ръба"
+      },
+      "cross_map_border_warning": {
+        "name": "Предупреждение за граница на картата"
+      },
+      "move_up_warning": {
+        "name": "Предупреждение при повдигане"
+      },
+      "rain_sensor": {
+        "name": "Сензор за дъжд"
+      },
+      "safer_mode": {
+        "name": "Безопасен режим"
+      }
+    },
+    "time": {
+      "animal_protection_end": {
+        "name": "Край на защитата на животните"
+      },
+      "animal_protection_start": {
+        "name": "Начало на защитата на животните"
+      }
+    },
+    "button": {
+      "end_mowing": {
+        "name": "Спиране на косенето"
+      },
+      "refresh_state": {
+        "name": "Обновяване на състоянието"
+      },
+      "trim_edges": {
+        "name": "Подрязване на ръбовете"
+      },
+      "start_debug_capture": {
+        "name": "Стартиране на запис за отстраняване на грешки"
+      },
+      "stop_debug_capture": {
+        "name": "Спиране на записа за отстраняване на грешки"
+      },
+      "export_debug_capture": {
+        "name": "Експортиране на записа за отстраняване на грешки"
+      },
+      "clear_debug_capture": {
+        "name": "Изчистване на записите за отстраняване на грешки"
+      }
+    }
+  }
+}

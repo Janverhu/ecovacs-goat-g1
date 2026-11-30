@@ -81,7 +81,13 @@
         "name": "Battery level"
       },
       "current_task": {
-        "name": "Current task"
+        "name": "Current task",
+        "state": {
+          "mowing": "Mowing",
+          "edge_mowing": "Edge mowing",
+          "trimming": "Trimming",
+          "zone_mowing": "Zone mowing"
+        }
       },
       "error": {
         "name": "Error",
@@ -99,6 +105,9 @@
       },
       "firmware_version": {
         "name": "Firmware version"
+      },
+      "goat_g1_model_line": {
+        "name": "GOAT model line"
       },
       "lifespan_trimmer_line": {
         "name": "Trimmer line lifespan"

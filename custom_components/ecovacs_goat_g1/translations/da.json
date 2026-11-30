@@ -1,0 +1,235 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Kontoen er allerede konfigureret",
+      "reauth_successful": "Login igen lykkedes"
+    },
+    "error": {
+      "cannot_connect": "Kunne ikke oprette forbindelse",
+      "invalid_auth": "Ugyldigt login",
+      "invalid_verification_code": "Bekræftelseskoden er ugyldig eller udløbet.",
+      "unknown": "Uventet fejl",
+      "no_mower": "Der blev ikke fundet nogen GOAT-klipper på denne ECOVACS-konto.",
+      "invalid_name": "Indtast et navn."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "name": "Navn",
+          "country": "Land",
+          "password": "Adgangskode",
+          "username": "Brugernavn"
+        }
+      },
+      "device_verification": {
+        "data": {
+          "verification_code": "Bekræftelseskode"
+        },
+        "description": "Indtast bekræftelseskoden, som ECOVACS sendte til {username}, for at bekræfte Home Assistant som en betroet enhed."
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Adgangskode"
+        },
+        "description": "Indtast ECOVACS-adgangskoden for {username} for at forbinde integrationen igen."
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "reauth_started": "Afslut vinduet for at logge på igen og forbinde ECOVACS-kontoen."
+    },
+    "step": {
+      "init": {
+        "title": "Ecovacs GOAT G1",
+        "description": "Skift indstillinger for fejlfindingsoptagelse, eller start et nyt ECOVACS-login.",
+        "menu_options": {
+          "configure": "Fejlfindingsoptagelse",
+          "reauthenticate": "Log på kontoen igen"
+        }
+      },
+      "configure": {
+        "description": "{warning}",
+        "data": {
+          "debug_capture_raw_payloads": "Medtag rådata i fejlfindingsoptagelser",
+          "debug_capture_max_duration_minutes": "Maksimal optagelsestid",
+          "debug_capture_max_size_mb": "Maksimal optagelsesstørrelse"
+        }
+      },
+      "reauthenticate": {
+        "title": "Log på kontoen igen",
+        "description": "Dette logger den gemte ECOVACS-session for {username} ud og starter et nyt login. Kontoadgangskoden skal bruges, og ECOVACS kan sende en ny bekræftelseskode på e-mail."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Oplader"
+      }
+    },
+    "number": {
+      "cut_direction": {
+        "name": "Klipperetning"
+      },
+      "rain_delay": {
+        "name": "Ventetid efter regn"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Batteriniveau"
+      },
+      "current_task": {
+        "name": "Aktuel opgave",
+        "state": {
+          "mowing": "Klipper",
+          "edge_mowing": "Kantklipning",
+          "trimming": "Kanttrimning",
+          "zone_mowing": "Zoneklipning"
+        }
+      },
+      "error": {
+        "name": "Fejl",
+        "state_attributes": {
+          "description": {
+            "name": "Beskrivelse"
+          }
+        }
+      },
+      "lifespan_blade": {
+        "name": "Knivenes levetid"
+      },
+      "lifespan_lens_brush": {
+        "name": "Linsebørstens levetid"
+      },
+      "firmware_version": {
+        "name": "Firmwareversion"
+      },
+      "goat_g1_model_line": {
+        "name": "GOAT-modelserie"
+      },
+      "lifespan_trimmer_line": {
+        "name": "Trimmertrådens levetid"
+      },
+      "lifespan_trimmer_brush": {
+        "name": "Trimmerbørstens levetid"
+      },
+      "next_scheduled_mow": {
+        "name": "Næste planlagte klipning"
+      },
+      "network_ip": {
+        "name": "IP-adresse"
+      },
+      "network_rssi": {
+        "name": "Wi-Fi-signal"
+      },
+      "network_ssid": {
+        "name": "Wi-Fi-SSID"
+      },
+      "live_map": {
+        "name": "Livekort"
+      },
+      "debug_capture": {
+        "name": "Fejlfindingsoptagelse",
+        "state_attributes": {
+          "active_session": {
+            "name": "Aktiv session"
+          },
+          "retained_sessions": {
+            "name": "Gemte sessioner"
+          },
+          "latest_download_url": {
+            "name": "Seneste download-URL"
+          },
+          "latest_export_session": {
+            "name": "Seneste eksporterede session"
+          }
+        }
+      },
+      "stats_area": {
+        "name": "Klippet areal"
+      },
+      "stats_job_area": {
+        "name": "Klippeareal"
+      },
+      "stats_progress": {
+        "name": "Klippeforløb"
+      },
+      "stats_time": {
+        "name": "Klippetid"
+      },
+      "total_stats_area": {
+        "name": "Samlet klippet areal"
+      },
+      "total_stats_cleanings": {
+        "name": "Klipninger i alt"
+      },
+      "total_stats_time": {
+        "name": "Samlet klippetid"
+      }
+    },
+    "select": {
+      "mowing_efficiency": {
+        "name": "Klippeeffektivitet"
+      },
+      "obstacle_avoidance": {
+        "name": "Undgåelse af forhindringer"
+      }
+    },
+    "switch": {
+      "ai_recognition": {
+        "name": "AI-genkendelse"
+      },
+      "animal_protection": {
+        "name": "Dyrebeskyttelse"
+      },
+      "border_switch": {
+        "name": "Kantklipning"
+      },
+      "cross_map_border_warning": {
+        "name": "Advarsel ved kortgrænse"
+      },
+      "move_up_warning": {
+        "name": "Løfteadvarsel"
+      },
+      "rain_sensor": {
+        "name": "Regnsensor"
+      },
+      "safer_mode": {
+        "name": "Sikker tilstand"
+      }
+    },
+    "time": {
+      "animal_protection_end": {
+        "name": "Slut på dyrebeskyttelse"
+      },
+      "animal_protection_start": {
+        "name": "Start på dyrebeskyttelse"
+      }
+    },
+    "button": {
+      "end_mowing": {
+        "name": "Stop klipningen"
+      },
+      "refresh_state": {
+        "name": "Opdater status"
+      },
+      "trim_edges": {
+        "name": "Trim kanter"
+      },
+      "start_debug_capture": {
+        "name": "Start fejlfindingsoptagelse"
+      },
+      "stop_debug_capture": {
+        "name": "Stop fejlfindingsoptagelse"
+      },
+      "export_debug_capture": {
+        "name": "Eksportér fejlfindingsoptagelse"
+      },
+      "clear_debug_capture": {
+        "name": "Ryd fejlfindingsoptagelser"
+      }
+    }
+  }
+}

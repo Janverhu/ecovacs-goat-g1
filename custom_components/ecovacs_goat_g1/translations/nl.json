@@ -1,0 +1,235 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Account is al ingesteld",
+      "reauth_successful": "Opnieuw aanmelden is gelukt"
+    },
+    "error": {
+      "cannot_connect": "Verbinden mislukt",
+      "invalid_auth": "Ongeldige aanmelding",
+      "invalid_verification_code": "De verificatiecode is ongeldig of verlopen.",
+      "unknown": "Onverwachte fout",
+      "no_mower": "Er is geen GOAT-maaier gevonden op dit ECOVACS-account.",
+      "invalid_name": "Vul een naam in."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "name": "Naam",
+          "country": "Land",
+          "password": "Wachtwoord",
+          "username": "Gebruikersnaam"
+        }
+      },
+      "device_verification": {
+        "data": {
+          "verification_code": "Verificatiecode"
+        },
+        "description": "Vul de verificatiecode in die ECOVACS naar {username} heeft gestuurd om Home Assistant als vertrouwd apparaat te bevestigen."
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Wachtwoord"
+        },
+        "description": "Vul het ECOVACS-wachtwoord van {username} in om de integratie opnieuw te verbinden."
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "reauth_started": "Rond het aanmeldvenster af om het ECOVACS-account opnieuw te verbinden."
+    },
+    "step": {
+      "init": {
+        "title": "Ecovacs GOAT G1",
+        "description": "Wijzig de debugopname of start een nieuwe ECOVACS-aanmelding.",
+        "menu_options": {
+          "configure": "Debugopname",
+          "reauthenticate": "Account opnieuw aanmelden"
+        }
+      },
+      "configure": {
+        "description": "{warning}",
+        "data": {
+          "debug_capture_raw_payloads": "Ruwe gegevens in debugopnamen opnemen",
+          "debug_capture_max_duration_minutes": "Maximale opnameduur",
+          "debug_capture_max_size_mb": "Maximale opnamegrootte"
+        }
+      },
+      "reauthenticate": {
+        "title": "Account opnieuw aanmelden",
+        "description": "Dit meldt de opgeslagen ECOVACS-sessie van {username} af en start een nieuwe aanmelding. Je hebt het accountwachtwoord nodig, en ECOVACS kan een nieuwe verificatiecode mailen."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Opladen"
+      }
+    },
+    "number": {
+      "cut_direction": {
+        "name": "Maairichting"
+      },
+      "rain_delay": {
+        "name": "Wachttijd na regen"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Accuniveau"
+      },
+      "current_task": {
+        "name": "Huidige taak",
+        "state": {
+          "mowing": "Maaien",
+          "edge_mowing": "Rand maaien",
+          "trimming": "Randen trimmen",
+          "zone_mowing": "Zone maaien"
+        }
+      },
+      "error": {
+        "name": "Fout",
+        "state_attributes": {
+          "description": {
+            "name": "Beschrijving"
+          }
+        }
+      },
+      "lifespan_blade": {
+        "name": "Levensduur messen"
+      },
+      "lifespan_lens_brush": {
+        "name": "Levensduur lensborstel"
+      },
+      "firmware_version": {
+        "name": "Firmwareversie"
+      },
+      "goat_g1_model_line": {
+        "name": "GOAT-modellijn"
+      },
+      "lifespan_trimmer_line": {
+        "name": "Levensduur trimmerdraad"
+      },
+      "lifespan_trimmer_brush": {
+        "name": "Levensduur trimmerborstel"
+      },
+      "next_scheduled_mow": {
+        "name": "Volgende geplande maaibeurt"
+      },
+      "network_ip": {
+        "name": "IP-adres"
+      },
+      "network_rssi": {
+        "name": "Wi-Fi-signaal"
+      },
+      "network_ssid": {
+        "name": "Wi-Fi-SSID"
+      },
+      "live_map": {
+        "name": "Live kaart"
+      },
+      "debug_capture": {
+        "name": "Debugopname",
+        "state_attributes": {
+          "active_session": {
+            "name": "Actieve sessie"
+          },
+          "retained_sessions": {
+            "name": "Bewaarde sessies"
+          },
+          "latest_download_url": {
+            "name": "Laatste download-URL"
+          },
+          "latest_export_session": {
+            "name": "Laatste geëxporteerde sessie"
+          }
+        }
+      },
+      "stats_area": {
+        "name": "Gemaaid oppervlak"
+      },
+      "stats_job_area": {
+        "name": "Te maaien oppervlak"
+      },
+      "stats_progress": {
+        "name": "Maaivoortgang"
+      },
+      "stats_time": {
+        "name": "Maaitijd"
+      },
+      "total_stats_area": {
+        "name": "Totaal gemaaid oppervlak"
+      },
+      "total_stats_cleanings": {
+        "name": "Totaal aantal maaibeurten"
+      },
+      "total_stats_time": {
+        "name": "Totale maaitijd"
+      }
+    },
+    "select": {
+      "mowing_efficiency": {
+        "name": "Maaiefficiëntie"
+      },
+      "obstacle_avoidance": {
+        "name": "Obstakelvermijding"
+      }
+    },
+    "switch": {
+      "ai_recognition": {
+        "name": "AI-herkenning"
+      },
+      "animal_protection": {
+        "name": "Dierenbescherming"
+      },
+      "border_switch": {
+        "name": "Rand maaien"
+      },
+      "cross_map_border_warning": {
+        "name": "Waarschuwing kaartgrens"
+      },
+      "move_up_warning": {
+        "name": "Tilwaarschuwing"
+      },
+      "rain_sensor": {
+        "name": "Regensensor"
+      },
+      "safer_mode": {
+        "name": "Veilige modus"
+      }
+    },
+    "time": {
+      "animal_protection_end": {
+        "name": "Einde dierenbescherming"
+      },
+      "animal_protection_start": {
+        "name": "Begin dierenbescherming"
+      }
+    },
+    "button": {
+      "end_mowing": {
+        "name": "Maaien stoppen"
+      },
+      "refresh_state": {
+        "name": "Status verversen"
+      },
+      "trim_edges": {
+        "name": "Randen trimmen"
+      },
+      "start_debug_capture": {
+        "name": "Debugopname starten"
+      },
+      "stop_debug_capture": {
+        "name": "Debugopname stoppen"
+      },
+      "export_debug_capture": {
+        "name": "Debugopname exporteren"
+      },
+      "clear_debug_capture": {
+        "name": "Debugopnamen wissen"
+      }
+    }
+  }
+}

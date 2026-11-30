@@ -1,0 +1,235 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "A fiók már be van állítva",
+      "reauth_successful": "Az újbóli bejelentkezés sikerült"
+    },
+    "error": {
+      "cannot_connect": "A csatlakozás nem sikerült",
+      "invalid_auth": "Érvénytelen bejelentkezés",
+      "invalid_verification_code": "Az ellenőrző kód érvénytelen vagy lejárt.",
+      "unknown": "Váratlan hiba",
+      "no_mower": "Ezen az ECOVACS-fiókon nem található GOAT fűnyíró.",
+      "invalid_name": "Adjon meg egy nevet."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "name": "Név",
+          "country": "Ország",
+          "password": "Jelszó",
+          "username": "Felhasználónév"
+        }
+      },
+      "device_verification": {
+        "data": {
+          "verification_code": "Ellenőrző kód"
+        },
+        "description": "Írja be az ellenőrző kódot, amelyet az ECOVACS a(z) {username} címre küldött, hogy a Home Assistant megbízható eszköz legyen."
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Jelszó"
+        },
+        "description": "Írja be a(z) {username} ECOVACS-jelszavát az integráció újbóli csatlakoztatásához."
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "reauth_started": "Fejezze be az újbóli bejelentkezés ablakát az ECOVACS-fiók csatlakoztatásához."
+    },
+    "step": {
+      "init": {
+        "title": "Ecovacs GOAT G1",
+        "description": "Módosítsa a hibakeresési felvétel beállításait, vagy indítson új ECOVACS-bejelentkezést.",
+        "menu_options": {
+          "configure": "Hibakeresési felvétel",
+          "reauthenticate": "Fiók újbóli bejelentkeztetése"
+        }
+      },
+      "configure": {
+        "description": "{warning}",
+        "data": {
+          "debug_capture_raw_payloads": "Nyers adatok szerepeltetése a hibakeresési felvételekben",
+          "debug_capture_max_duration_minutes": "A felvétel leghosszabb ideje",
+          "debug_capture_max_size_mb": "A felvétel legnagyobb mérete"
+        }
+      },
+      "reauthenticate": {
+        "title": "Fiók újbóli bejelentkeztetése",
+        "description": "Ez kijelentkezteti a(z) {username} mentett ECOVACS-munkamenetét, és új bejelentkezést indít. Szükség van a fiók jelszavára, és az ECOVACS új ellenőrző kódot küldhet e-mailben."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Töltés"
+      }
+    },
+    "number": {
+      "cut_direction": {
+        "name": "Vágás iránya"
+      },
+      "rain_delay": {
+        "name": "Várakozás eső után"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Akkuszint"
+      },
+      "current_task": {
+        "name": "Aktuális feladat",
+        "state": {
+          "mowing": "Nyírás",
+          "edge_mowing": "Szélek nyírása",
+          "trimming": "Szélek nyesése",
+          "zone_mowing": "Zóna nyírása"
+        }
+      },
+      "error": {
+        "name": "Hiba",
+        "state_attributes": {
+          "description": {
+            "name": "Leírás"
+          }
+        }
+      },
+      "lifespan_blade": {
+        "name": "Kések élettartama"
+      },
+      "lifespan_lens_brush": {
+        "name": "Lencsekefe élettartama"
+      },
+      "firmware_version": {
+        "name": "Firmware-verzió"
+      },
+      "goat_g1_model_line": {
+        "name": "GOAT modellcsalád"
+      },
+      "lifespan_trimmer_line": {
+        "name": "Szegélynyíró zsinór élettartama"
+      },
+      "lifespan_trimmer_brush": {
+        "name": "Szegélynyíró kefe élettartama"
+      },
+      "next_scheduled_mow": {
+        "name": "Következő ütemezett nyírás"
+      },
+      "network_ip": {
+        "name": "IP-cím"
+      },
+      "network_rssi": {
+        "name": "Wi-Fi-jel"
+      },
+      "network_ssid": {
+        "name": "Wi-Fi SSID"
+      },
+      "live_map": {
+        "name": "Élő térkép"
+      },
+      "debug_capture": {
+        "name": "Hibakeresési felvétel",
+        "state_attributes": {
+          "active_session": {
+            "name": "Aktív munkamenet"
+          },
+          "retained_sessions": {
+            "name": "Megőrzött munkamenetek"
+          },
+          "latest_download_url": {
+            "name": "Legutóbbi letöltési URL"
+          },
+          "latest_export_session": {
+            "name": "Legutóbbi exportált munkamenet"
+          }
+        }
+      },
+      "stats_area": {
+        "name": "Lenyírt terület"
+      },
+      "stats_job_area": {
+        "name": "Nyírási terület"
+      },
+      "stats_progress": {
+        "name": "Nyírás előrehaladása"
+      },
+      "stats_time": {
+        "name": "Nyírás időtartama"
+      },
+      "total_stats_area": {
+        "name": "Összes lenyírt terület"
+      },
+      "total_stats_cleanings": {
+        "name": "Nyírások száma összesen"
+      },
+      "total_stats_time": {
+        "name": "Összes nyírási idő"
+      }
+    },
+    "select": {
+      "mowing_efficiency": {
+        "name": "Nyírás hatékonysága"
+      },
+      "obstacle_avoidance": {
+        "name": "Akadályok kikerülése"
+      }
+    },
+    "switch": {
+      "ai_recognition": {
+        "name": "MI-felismerés"
+      },
+      "animal_protection": {
+        "name": "Állatvédelem"
+      },
+      "border_switch": {
+        "name": "Szélek nyírása"
+      },
+      "cross_map_border_warning": {
+        "name": "Térképhatár figyelmeztetés"
+      },
+      "move_up_warning": {
+        "name": "Felemelés figyelmeztetés"
+      },
+      "rain_sensor": {
+        "name": "Esőérzékelő"
+      },
+      "safer_mode": {
+        "name": "Biztonságos mód"
+      }
+    },
+    "time": {
+      "animal_protection_end": {
+        "name": "Állatvédelem vége"
+      },
+      "animal_protection_start": {
+        "name": "Állatvédelem kezdete"
+      }
+    },
+    "button": {
+      "end_mowing": {
+        "name": "Nyírás leállítása"
+      },
+      "refresh_state": {
+        "name": "Állapot frissítése"
+      },
+      "trim_edges": {
+        "name": "Szélek nyesése"
+      },
+      "start_debug_capture": {
+        "name": "Hibakeresési felvétel indítása"
+      },
+      "stop_debug_capture": {
+        "name": "Hibakeresési felvétel leállítása"
+      },
+      "export_debug_capture": {
+        "name": "Hibakeresési felvétel exportálása"
+      },
+      "clear_debug_capture": {
+        "name": "Hibakeresési felvételek törlése"
+      }
+    }
+  }
+}

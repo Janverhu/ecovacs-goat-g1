@@ -1,0 +1,235 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Contul este deja configurat",
+      "reauth_successful": "Reautentificarea a reușit"
+    },
+    "error": {
+      "cannot_connect": "Conectarea a eșuat",
+      "invalid_auth": "Autentificare nevalidă",
+      "invalid_verification_code": "Codul de verificare este nevalid sau a expirat.",
+      "unknown": "Eroare neașteptată",
+      "no_mower": "Nu a fost găsit niciun robot GOAT în acest cont ECOVACS.",
+      "invalid_name": "Introduceți un nume."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "name": "Nume",
+          "country": "Țară",
+          "password": "Parolă",
+          "username": "Nume de utilizator"
+        }
+      },
+      "device_verification": {
+        "data": {
+          "verification_code": "Cod de verificare"
+        },
+        "description": "Introduceți codul de verificare pe care ECOVACS l-a trimis către {username} pentru a confirma Home Assistant ca dispozitiv de încredere."
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Parolă"
+        },
+        "description": "Introduceți parola ECOVACS pentru {username} ca să reconectați integrarea."
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "reauth_started": "Încheiați fereastra de reautentificare pentru a reconecta contul ECOVACS."
+    },
+    "step": {
+      "init": {
+        "title": "Ecovacs GOAT G1",
+        "description": "Schimbați setările capturii de depanare sau începeți o nouă autentificare ECOVACS.",
+        "menu_options": {
+          "configure": "Captură de depanare",
+          "reauthenticate": "Reautentificați contul"
+        }
+      },
+      "configure": {
+        "description": "{warning}",
+        "data": {
+          "debug_capture_raw_payloads": "Includeți datele brute în capturile de depanare",
+          "debug_capture_max_duration_minutes": "Durata maximă a capturii",
+          "debug_capture_max_size_mb": "Dimensiunea maximă a capturii"
+        }
+      },
+      "reauthenticate": {
+        "title": "Reautentificați contul",
+        "description": "Aceasta deconectează sesiunea ECOVACS salvată pentru {username} și începe o autentificare nouă. Este necesară parola contului, iar ECOVACS poate trimite un cod de verificare nou pe e-mail."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Se încarcă"
+      }
+    },
+    "number": {
+      "cut_direction": {
+        "name": "Direcția de tăiere"
+      },
+      "rain_delay": {
+        "name": "Întârziere după ploaie"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Nivelul bateriei"
+      },
+      "current_task": {
+        "name": "Sarcina curentă",
+        "state": {
+          "mowing": "Tundere",
+          "edge_mowing": "Tunderea marginii",
+          "trimming": "Tăierea marginilor",
+          "zone_mowing": "Tunderea unei zone"
+        }
+      },
+      "error": {
+        "name": "Eroare",
+        "state_attributes": {
+          "description": {
+            "name": "Descriere"
+          }
+        }
+      },
+      "lifespan_blade": {
+        "name": "Durata de viață a lamelor"
+      },
+      "lifespan_lens_brush": {
+        "name": "Durata de viață a periei pentru lentilă"
+      },
+      "firmware_version": {
+        "name": "Versiunea firmware"
+      },
+      "goat_g1_model_line": {
+        "name": "Gama GOAT"
+      },
+      "lifespan_trimmer_line": {
+        "name": "Durata de viață a firului trimmerului"
+      },
+      "lifespan_trimmer_brush": {
+        "name": "Durata de viață a periei trimmerului"
+      },
+      "next_scheduled_mow": {
+        "name": "Următoarea tundere programată"
+      },
+      "network_ip": {
+        "name": "Adresă IP"
+      },
+      "network_rssi": {
+        "name": "Semnal Wi-Fi"
+      },
+      "network_ssid": {
+        "name": "SSID Wi-Fi"
+      },
+      "live_map": {
+        "name": "Hartă live"
+      },
+      "debug_capture": {
+        "name": "Captură de depanare",
+        "state_attributes": {
+          "active_session": {
+            "name": "Sesiune activă"
+          },
+          "retained_sessions": {
+            "name": "Sesiuni păstrate"
+          },
+          "latest_download_url": {
+            "name": "Ultima adresă URL de descărcare"
+          },
+          "latest_export_session": {
+            "name": "Ultima sesiune exportată"
+          }
+        }
+      },
+      "stats_area": {
+        "name": "Suprafață tunsă"
+      },
+      "stats_job_area": {
+        "name": "Suprafață de tuns"
+      },
+      "stats_progress": {
+        "name": "Progresul tunderii"
+      },
+      "stats_time": {
+        "name": "Durata tunderii"
+      },
+      "total_stats_area": {
+        "name": "Suprafață totală tunsă"
+      },
+      "total_stats_cleanings": {
+        "name": "Tunderi totale"
+      },
+      "total_stats_time": {
+        "name": "Durată totală de tundere"
+      }
+    },
+    "select": {
+      "mowing_efficiency": {
+        "name": "Eficiența tunderii"
+      },
+      "obstacle_avoidance": {
+        "name": "Evitarea obstacolelor"
+      }
+    },
+    "switch": {
+      "ai_recognition": {
+        "name": "Recunoaștere AI"
+      },
+      "animal_protection": {
+        "name": "Protecția animalelor"
+      },
+      "border_switch": {
+        "name": "Tunderea marginii"
+      },
+      "cross_map_border_warning": {
+        "name": "Avertizare la limita hărții"
+      },
+      "move_up_warning": {
+        "name": "Avertizare la ridicare"
+      },
+      "rain_sensor": {
+        "name": "Senzor de ploaie"
+      },
+      "safer_mode": {
+        "name": "Mod sigur"
+      }
+    },
+    "time": {
+      "animal_protection_end": {
+        "name": "Sfârșitul protecției animalelor"
+      },
+      "animal_protection_start": {
+        "name": "Începutul protecției animalelor"
+      }
+    },
+    "button": {
+      "end_mowing": {
+        "name": "Oprește tunderea"
+      },
+      "refresh_state": {
+        "name": "Reîmprospătează starea"
+      },
+      "trim_edges": {
+        "name": "Taie marginile"
+      },
+      "start_debug_capture": {
+        "name": "Pornește captura de depanare"
+      },
+      "stop_debug_capture": {
+        "name": "Oprește captura de depanare"
+      },
+      "export_debug_capture": {
+        "name": "Exportă captura de depanare"
+      },
+      "clear_debug_capture": {
+        "name": "Șterge capturile de depanare"
+      }
+    }
+  }
+}

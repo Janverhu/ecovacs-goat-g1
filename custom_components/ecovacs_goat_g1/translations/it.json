@@ -1,0 +1,235 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "L'account è già configurato",
+      "reauth_successful": "La riconnessione è riuscita"
+    },
+    "error": {
+      "cannot_connect": "Connessione non riuscita",
+      "invalid_auth": "Autenticazione non valida",
+      "invalid_verification_code": "Il codice di verifica non è valido o è scaduto.",
+      "unknown": "Errore imprevisto",
+      "no_mower": "Nessun robot GOAT trovato su questo account ECOVACS.",
+      "invalid_name": "Inserisci un nome."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "name": "Nome",
+          "country": "Paese",
+          "password": "Password",
+          "username": "Nome utente"
+        }
+      },
+      "device_verification": {
+        "data": {
+          "verification_code": "Codice di verifica"
+        },
+        "description": "Inserisci il codice di verifica che ECOVACS ha inviato a {username} per confermare Home Assistant come dispositivo attendibile."
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Password"
+        },
+        "description": "Inserisci la password ECOVACS di {username} per ricollegare l'integrazione."
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "reauth_started": "Completa la finestra di riconnessione per ricollegare l'account ECOVACS."
+    },
+    "step": {
+      "init": {
+        "title": "Ecovacs GOAT G1",
+        "description": "Modifica le impostazioni della registrazione di debug o avvia un nuovo accesso ECOVACS.",
+        "menu_options": {
+          "configure": "Registrazione di debug",
+          "reauthenticate": "Autentica di nuovo l'account"
+        }
+      },
+      "configure": {
+        "description": "{warning}",
+        "data": {
+          "debug_capture_raw_payloads": "Includi i dati grezzi nelle registrazioni di debug",
+          "debug_capture_max_duration_minutes": "Durata massima della registrazione",
+          "debug_capture_max_size_mb": "Dimensione massima della registrazione"
+        }
+      },
+      "reauthenticate": {
+        "title": "Autentica di nuovo l'account",
+        "description": "Questo disconnette la sessione ECOVACS salvata di {username} e ne avvia una nuova. Serve la password dell'account e ECOVACS può inviare un nuovo codice di verifica via e-mail."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "In carica"
+      }
+    },
+    "number": {
+      "cut_direction": {
+        "name": "Direzione di taglio"
+      },
+      "rain_delay": {
+        "name": "Ritardo dopo la pioggia"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Livello della batteria"
+      },
+      "current_task": {
+        "name": "Attività in corso",
+        "state": {
+          "mowing": "Taglio",
+          "edge_mowing": "Taglio dei bordi",
+          "trimming": "Rifinitura dei bordi",
+          "zone_mowing": "Taglio di una zona"
+        }
+      },
+      "error": {
+        "name": "Errore",
+        "state_attributes": {
+          "description": {
+            "name": "Descrizione"
+          }
+        }
+      },
+      "lifespan_blade": {
+        "name": "Durata delle lame"
+      },
+      "lifespan_lens_brush": {
+        "name": "Durata della spazzola dell'obiettivo"
+      },
+      "firmware_version": {
+        "name": "Versione del firmware"
+      },
+      "goat_g1_model_line": {
+        "name": "Gamma GOAT"
+      },
+      "lifespan_trimmer_line": {
+        "name": "Durata del filo del rifinitore"
+      },
+      "lifespan_trimmer_brush": {
+        "name": "Durata della spazzola del rifinitore"
+      },
+      "next_scheduled_mow": {
+        "name": "Prossimo taglio programmato"
+      },
+      "network_ip": {
+        "name": "Indirizzo IP"
+      },
+      "network_rssi": {
+        "name": "Segnale Wi-Fi"
+      },
+      "network_ssid": {
+        "name": "SSID Wi-Fi"
+      },
+      "live_map": {
+        "name": "Mappa in tempo reale"
+      },
+      "debug_capture": {
+        "name": "Registrazione di debug",
+        "state_attributes": {
+          "active_session": {
+            "name": "Sessione attiva"
+          },
+          "retained_sessions": {
+            "name": "Sessioni conservate"
+          },
+          "latest_download_url": {
+            "name": "Ultimo URL di download"
+          },
+          "latest_export_session": {
+            "name": "Ultima sessione esportata"
+          }
+        }
+      },
+      "stats_area": {
+        "name": "Superficie tagliata"
+      },
+      "stats_job_area": {
+        "name": "Superficie di taglio"
+      },
+      "stats_progress": {
+        "name": "Avanzamento del taglio"
+      },
+      "stats_time": {
+        "name": "Durata del taglio"
+      },
+      "total_stats_area": {
+        "name": "Superficie totale tagliata"
+      },
+      "total_stats_cleanings": {
+        "name": "Tagli totali"
+      },
+      "total_stats_time": {
+        "name": "Durata totale di taglio"
+      }
+    },
+    "select": {
+      "mowing_efficiency": {
+        "name": "Efficienza di taglio"
+      },
+      "obstacle_avoidance": {
+        "name": "Evitamento ostacoli"
+      }
+    },
+    "switch": {
+      "ai_recognition": {
+        "name": "Riconoscimento IA"
+      },
+      "animal_protection": {
+        "name": "Protezione animali"
+      },
+      "border_switch": {
+        "name": "Taglio dei bordi"
+      },
+      "cross_map_border_warning": {
+        "name": "Avviso limite della mappa"
+      },
+      "move_up_warning": {
+        "name": "Avviso di sollevamento"
+      },
+      "rain_sensor": {
+        "name": "Sensore pioggia"
+      },
+      "safer_mode": {
+        "name": "Modalità sicura"
+      }
+    },
+    "time": {
+      "animal_protection_end": {
+        "name": "Fine protezione animali"
+      },
+      "animal_protection_start": {
+        "name": "Inizio protezione animali"
+      }
+    },
+    "button": {
+      "end_mowing": {
+        "name": "Interrompi il taglio"
+      },
+      "refresh_state": {
+        "name": "Aggiorna stato"
+      },
+      "trim_edges": {
+        "name": "Rifinisci i bordi"
+      },
+      "start_debug_capture": {
+        "name": "Avvia registrazione di debug"
+      },
+      "stop_debug_capture": {
+        "name": "Interrompi registrazione di debug"
+      },
+      "export_debug_capture": {
+        "name": "Esporta registrazione di debug"
+      },
+      "clear_debug_capture": {
+        "name": "Cancella registrazioni di debug"
+      }
+    }
+  }
+}

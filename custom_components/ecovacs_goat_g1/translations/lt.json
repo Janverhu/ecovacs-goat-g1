@@ -1,0 +1,235 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Paskyra jau nustatyta",
+      "reauth_successful": "Pakartotinis prisijungimas pavyko"
+    },
+    "error": {
+      "cannot_connect": "Nepavyko prisijungti",
+      "invalid_auth": "Neteisingas prisijungimas",
+      "invalid_verification_code": "Patvirtinimo kodas neteisingas arba nebegalioja.",
+      "unknown": "Netikėta klaida",
+      "no_mower": "Šioje ECOVACS paskyroje nerasta GOAT vejapjovė.",
+      "invalid_name": "Įveskite pavadinimą."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "name": "Pavadinimas",
+          "country": "Šalis",
+          "password": "Slaptažodis",
+          "username": "Naudotojo vardas"
+        }
+      },
+      "device_verification": {
+        "data": {
+          "verification_code": "Patvirtinimo kodas"
+        },
+        "description": "Įveskite patvirtinimo kodą, kurį ECOVACS išsiuntė adresu {username}, kad patvirtintumėte Home Assistant kaip patikimą įrenginį."
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Slaptažodis"
+        },
+        "description": "Įveskite {username} ECOVACS slaptažodį, kad vėl prijungtumėte integraciją."
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "reauth_started": "Užbaikite pakartotinio prisijungimo langą, kad vėl prijungtumėte ECOVACS paskyrą."
+    },
+    "step": {
+      "init": {
+        "title": "Ecovacs GOAT G1",
+        "description": "Pakeiskite derinimo įrašo nustatymus arba pradėkite naują ECOVACS prisijungimą.",
+        "menu_options": {
+          "configure": "Derinimo įrašas",
+          "reauthenticate": "Prisijungti prie paskyros iš naujo"
+        }
+      },
+      "configure": {
+        "description": "{warning}",
+        "data": {
+          "debug_capture_raw_payloads": "Į derinimo įrašus įtraukti neapdorotus duomenis",
+          "debug_capture_max_duration_minutes": "Ilgiausia įrašo trukmė",
+          "debug_capture_max_size_mb": "Didžiausias įrašo dydis"
+        }
+      },
+      "reauthenticate": {
+        "title": "Prisijungti prie paskyros iš naujo",
+        "description": "Taip atsijungiama nuo išsaugotos ECOVACS sesijos, priklausančios {username}, ir pradedamas naujas prisijungimas. Reikia paskyros slaptažodžio, o ECOVACS gali el. paštu atsiųsti naują patvirtinimo kodą."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Įkraunama"
+      }
+    },
+    "number": {
+      "cut_direction": {
+        "name": "Pjovimo kryptis"
+      },
+      "rain_delay": {
+        "name": "Delsa po lietaus"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Akumuliatoriaus lygis"
+      },
+      "current_task": {
+        "name": "Dabartinė užduotis",
+        "state": {
+          "mowing": "Pjovimas",
+          "edge_mowing": "Krašto pjovimas",
+          "trimming": "Kraštų apipjovimas",
+          "zone_mowing": "Zonos pjovimas"
+        }
+      },
+      "error": {
+        "name": "Klaida",
+        "state_attributes": {
+          "description": {
+            "name": "Aprašas"
+          }
+        }
+      },
+      "lifespan_blade": {
+        "name": "Peilių naudojimo laikas"
+      },
+      "lifespan_lens_brush": {
+        "name": "Objektyvo šepečio naudojimo laikas"
+      },
+      "firmware_version": {
+        "name": "Programinės aparatinės įrangos versija"
+      },
+      "goat_g1_model_line": {
+        "name": "GOAT modelių linija"
+      },
+      "lifespan_trimmer_line": {
+        "name": "Apipjovėjo valo naudojimo laikas"
+      },
+      "lifespan_trimmer_brush": {
+        "name": "Apipjovėjo šepečio naudojimo laikas"
+      },
+      "next_scheduled_mow": {
+        "name": "Kitas suplanuotas pjovimas"
+      },
+      "network_ip": {
+        "name": "IP adresas"
+      },
+      "network_rssi": {
+        "name": "Wi-Fi signalas"
+      },
+      "network_ssid": {
+        "name": "Wi-Fi SSID"
+      },
+      "live_map": {
+        "name": "Tiesioginis žemėlapis"
+      },
+      "debug_capture": {
+        "name": "Derinimo įrašas",
+        "state_attributes": {
+          "active_session": {
+            "name": "Aktyvi sesija"
+          },
+          "retained_sessions": {
+            "name": "Išsaugotos sesijos"
+          },
+          "latest_download_url": {
+            "name": "Naujausias atsisiuntimo URL"
+          },
+          "latest_export_session": {
+            "name": "Naujausia eksportuota sesija"
+          }
+        }
+      },
+      "stats_area": {
+        "name": "Nupjautas plotas"
+      },
+      "stats_job_area": {
+        "name": "Pjovimo plotas"
+      },
+      "stats_progress": {
+        "name": "Pjovimo eiga"
+      },
+      "stats_time": {
+        "name": "Pjovimo trukmė"
+      },
+      "total_stats_area": {
+        "name": "Bendras nupjautas plotas"
+      },
+      "total_stats_cleanings": {
+        "name": "Pjovimų skaičius iš viso"
+      },
+      "total_stats_time": {
+        "name": "Bendra pjovimo trukmė"
+      }
+    },
+    "select": {
+      "mowing_efficiency": {
+        "name": "Pjovimo efektyvumas"
+      },
+      "obstacle_avoidance": {
+        "name": "Kliūčių vengimas"
+      }
+    },
+    "switch": {
+      "ai_recognition": {
+        "name": "DI atpažinimas"
+      },
+      "animal_protection": {
+        "name": "Gyvūnų apsauga"
+      },
+      "border_switch": {
+        "name": "Krašto pjovimas"
+      },
+      "cross_map_border_warning": {
+        "name": "Įspėjimas apie žemėlapio ribą"
+      },
+      "move_up_warning": {
+        "name": "Įspėjimas apie pakėlimą"
+      },
+      "rain_sensor": {
+        "name": "Lietaus jutiklis"
+      },
+      "safer_mode": {
+        "name": "Saugus režimas"
+      }
+    },
+    "time": {
+      "animal_protection_end": {
+        "name": "Gyvūnų apsaugos pabaiga"
+      },
+      "animal_protection_start": {
+        "name": "Gyvūnų apsaugos pradžia"
+      }
+    },
+    "button": {
+      "end_mowing": {
+        "name": "Sustabdyti pjovimą"
+      },
+      "refresh_state": {
+        "name": "Atnaujinti būseną"
+      },
+      "trim_edges": {
+        "name": "Apipjauti kraštus"
+      },
+      "start_debug_capture": {
+        "name": "Pradėti derinimo įrašą"
+      },
+      "stop_debug_capture": {
+        "name": "Sustabdyti derinimo įrašą"
+      },
+      "export_debug_capture": {
+        "name": "Eksportuoti derinimo įrašą"
+      },
+      "clear_debug_capture": {
+        "name": "Išvalyti derinimo įrašus"
+      }
+    }
+  }
+}

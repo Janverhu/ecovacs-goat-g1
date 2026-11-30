@@ -1,0 +1,235 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Konto on juba seadistatud",
+      "reauth_successful": "Uuesti sisselogimine õnnestus"
+    },
+    "error": {
+      "cannot_connect": "Ühendamine nurjus",
+      "invalid_auth": "Vigane sisselogimine",
+      "invalid_verification_code": "Kinnituskood on vigane või aegunud.",
+      "unknown": "Ootamatu viga",
+      "no_mower": "Sellelt ECOVACS-i kontolt ei leitud GOAT-niidukit.",
+      "invalid_name": "Sisestage nimi."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "name": "Nimi",
+          "country": "Riik",
+          "password": "Parool",
+          "username": "Kasutajanimi"
+        }
+      },
+      "device_verification": {
+        "data": {
+          "verification_code": "Kinnituskood"
+        },
+        "description": "Sisestage kinnituskood, mille ECOVACS saatis aadressile {username}, et kinnitada Home Assistant usaldusväärse seadmena."
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Parool"
+        },
+        "description": "Sisestage kasutaja {username} ECOVACS-i parool, et integratsioon uuesti ühendada."
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "reauth_started": "Lõpetage uuesti sisselogimise aken, et ECOVACS-i konto uuesti ühendada."
+    },
+    "step": {
+      "init": {
+        "title": "Ecovacs GOAT G1",
+        "description": "Muutke silumissalvestuse sätteid või alustage uut ECOVACS-i sisselogimist.",
+        "menu_options": {
+          "configure": "Silumissalvestus",
+          "reauthenticate": "Logi kontole uuesti sisse"
+        }
+      },
+      "configure": {
+        "description": "{warning}",
+        "data": {
+          "debug_capture_raw_payloads": "Kaasa toorandmed silumissalvestustesse",
+          "debug_capture_max_duration_minutes": "Salvestuse suurim kestus",
+          "debug_capture_max_size_mb": "Salvestuse suurim maht"
+        }
+      },
+      "reauthenticate": {
+        "title": "Logi kontole uuesti sisse",
+        "description": "See logib kasutaja {username} salvestatud ECOVACS-i seansi välja ja alustab uut sisselogimist. Vaja on konto parooli ning ECOVACS võib saata uue kinnituskoodi e-postiga."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Laadimine"
+      }
+    },
+    "number": {
+      "cut_direction": {
+        "name": "Niitmissuund"
+      },
+      "rain_delay": {
+        "name": "Viivitus pärast vihma"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Aku tase"
+      },
+      "current_task": {
+        "name": "Praegune ülesanne",
+        "state": {
+          "mowing": "Niitmine",
+          "edge_mowing": "Serva niitmine",
+          "trimming": "Servade trimmerdamine",
+          "zone_mowing": "Tsooni niitmine"
+        }
+      },
+      "error": {
+        "name": "Viga",
+        "state_attributes": {
+          "description": {
+            "name": "Kirjeldus"
+          }
+        }
+      },
+      "lifespan_blade": {
+        "name": "Terade tööiga"
+      },
+      "lifespan_lens_brush": {
+        "name": "Läätsaharja tööiga"
+      },
+      "firmware_version": {
+        "name": "Püsivara versioon"
+      },
+      "goat_g1_model_line": {
+        "name": "GOAT mudeliseeria"
+      },
+      "lifespan_trimmer_line": {
+        "name": "Trimmeri nööri tööiga"
+      },
+      "lifespan_trimmer_brush": {
+        "name": "Trimmeri harja tööiga"
+      },
+      "next_scheduled_mow": {
+        "name": "Järgmine kavandatud niitmine"
+      },
+      "network_ip": {
+        "name": "IP-aadress"
+      },
+      "network_rssi": {
+        "name": "Wi-Fi signaal"
+      },
+      "network_ssid": {
+        "name": "Wi-Fi SSID"
+      },
+      "live_map": {
+        "name": "Reaalajas kaart"
+      },
+      "debug_capture": {
+        "name": "Silumissalvestus",
+        "state_attributes": {
+          "active_session": {
+            "name": "Aktiivne seanss"
+          },
+          "retained_sessions": {
+            "name": "Säilitatud seansid"
+          },
+          "latest_download_url": {
+            "name": "Viimane allalaadimise URL"
+          },
+          "latest_export_session": {
+            "name": "Viimane eksporditud seanss"
+          }
+        }
+      },
+      "stats_area": {
+        "name": "Niidetud pindala"
+      },
+      "stats_job_area": {
+        "name": "Niitmisala"
+      },
+      "stats_progress": {
+        "name": "Niitmise edenemine"
+      },
+      "stats_time": {
+        "name": "Niitmise kestus"
+      },
+      "total_stats_area": {
+        "name": "Niidetud pindala kokku"
+      },
+      "total_stats_cleanings": {
+        "name": "Niitmisi kokku"
+      },
+      "total_stats_time": {
+        "name": "Niitmise kestus kokku"
+      }
+    },
+    "select": {
+      "mowing_efficiency": {
+        "name": "Niitmise tõhusus"
+      },
+      "obstacle_avoidance": {
+        "name": "Takistuste vältimine"
+      }
+    },
+    "switch": {
+      "ai_recognition": {
+        "name": "TI-tuvastus"
+      },
+      "animal_protection": {
+        "name": "Loomakaitse"
+      },
+      "border_switch": {
+        "name": "Serva niitmine"
+      },
+      "cross_map_border_warning": {
+        "name": "Kaardi piiri hoiatus"
+      },
+      "move_up_warning": {
+        "name": "Tõstmise hoiatus"
+      },
+      "rain_sensor": {
+        "name": "Vihmaandur"
+      },
+      "safer_mode": {
+        "name": "Ohutu režiim"
+      }
+    },
+    "time": {
+      "animal_protection_end": {
+        "name": "Loomakaitse lõpp"
+      },
+      "animal_protection_start": {
+        "name": "Loomakaitse algus"
+      }
+    },
+    "button": {
+      "end_mowing": {
+        "name": "Peata niitmine"
+      },
+      "refresh_state": {
+        "name": "Värskenda olekut"
+      },
+      "trim_edges": {
+        "name": "Trimmi servad"
+      },
+      "start_debug_capture": {
+        "name": "Alusta silumissalvestust"
+      },
+      "stop_debug_capture": {
+        "name": "Peata silumissalvestus"
+      },
+      "export_debug_capture": {
+        "name": "Ekspordi silumissalvestus"
+      },
+      "clear_debug_capture": {
+        "name": "Kustuta silumissalvestused"
+      }
+    }
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "A conta já está configurada",
+      "reauth_successful": "A nova autenticação foi bem-sucedida"
+    },
+    "error": {
+      "cannot_connect": "Falha na ligação",
+      "invalid_auth": "Autenticação inválida",
+      "invalid_verification_code": "O código de verificação é inválido ou expirou.",
+      "unknown": "Erro inesperado",
+      "no_mower": "Não foi encontrado nenhum robô GOAT nesta conta ECOVACS.",
+      "invalid_name": "Introduza um nome."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "name": "Nome",
+          "country": "País",
+          "password": "Palavra-passe",
+          "username": "Nome de utilizador"
+        }
+      },
+      "device_verification": {
+        "data": {
+          "verification_code": "Código de verificação"
+        },
+        "description": "Introduza o código de verificação que a ECOVACS enviou para {username} para confirmar o Home Assistant como dispositivo de confiança."
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Palavra-passe"
+        },
+        "description": "Introduza a palavra-passe ECOVACS de {username} para voltar a ligar a integração."
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "reauth_started": "Conclua a janela de nova autenticação para voltar a ligar a conta ECOVACS."
+    },
+    "step": {
+      "init": {
+        "title": "Ecovacs GOAT G1",
+        "description": "Altere as definições da captura de depuração ou inicie um novo início de sessão ECOVACS.",
+        "menu_options": {
+          "configure": "Captura de depuração",
+          "reauthenticate": "Autenticar a conta novamente"
+        }
+      },
+      "configure": {
+        "description": "{warning}",
+        "data": {
+          "debug_capture_raw_payloads": "Incluir dados em bruto nas capturas de depuração",
+          "debug_capture_max_duration_minutes": "Duração máxima da captura",
+          "debug_capture_max_size_mb": "Tamanho máximo da captura"
+        }
+      },
+      "reauthenticate": {
+        "title": "Autenticar a conta novamente",
+        "description": "Isto termina a sessão ECOVACS guardada de {username} e inicia um novo início de sessão. É necessária a palavra-passe da conta e a ECOVACS pode enviar um novo código de verificação por e-mail."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Em carga"
+      }
+    },
+    "number": {
+      "cut_direction": {
+        "name": "Direção de corte"
+      },
+      "rain_delay": {
+        "name": "Espera após a chuva"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Nível da bateria"
+      },
+      "current_task": {
+        "name": "Tarefa atual",
+        "state": {
+          "mowing": "A cortar",
+          "edge_mowing": "Corte da orla",
+          "trimming": "Aparo das orlas",
+          "zone_mowing": "Corte de uma zona"
+        }
+      },
+      "error": {
+        "name": "Erro",
+        "state_attributes": {
+          "description": {
+            "name": "Descrição"
+          }
+        }
+      },
+      "lifespan_blade": {
+        "name": "Vida útil das lâminas"
+      },
+      "lifespan_lens_brush": {
+        "name": "Vida útil da escova da lente"
+      },
+      "firmware_version": {
+        "name": "Versão do firmware"
+      },
+      "goat_g1_model_line": {
+        "name": "Gama GOAT"
+      },
+      "lifespan_trimmer_line": {
+        "name": "Vida útil do fio do aparador"
+      },
+      "lifespan_trimmer_brush": {
+        "name": "Vida útil da escova do aparador"
+      },
+      "next_scheduled_mow": {
+        "name": "Próximo corte agendado"
+      },
+      "network_ip": {
+        "name": "Endereço IP"
+      },
+      "network_rssi": {
+        "name": "Sinal Wi-Fi"
+      },
+      "network_ssid": {
+        "name": "SSID Wi-Fi"
+      },
+      "live_map": {
+        "name": "Mapa em direto"
+      },
+      "debug_capture": {
+        "name": "Captura de depuração",
+        "state_attributes": {
+          "active_session": {
+            "name": "Sessão ativa"
+          },
+          "retained_sessions": {
+            "name": "Sessões guardadas"
+          },
+          "latest_download_url": {
+            "name": "Último URL de transferência"
+          },
+          "latest_export_session": {
+            "name": "Última sessão exportada"
+          }
+        }
+      },
+      "stats_area": {
+        "name": "Área cortada"
+      },
+      "stats_job_area": {
+        "name": "Área de corte"
+      },
+      "stats_progress": {
+        "name": "Progresso do corte"
+      },
+      "stats_time": {
+        "name": "Duração do corte"
+      },
+      "total_stats_area": {
+        "name": "Área total cortada"
+      },
+      "total_stats_cleanings": {
+        "name": "Cortes totais"
+      },
+      "total_stats_time": {
+        "name": "Duração total de corte"
+      }
+    },
+    "select": {
+      "mowing_efficiency": {
+        "name": "Eficiência de corte"
+      },
+      "obstacle_avoidance": {
+        "name": "Desvio de obstáculos"
+      }
+    },
+    "switch": {
+      "ai_recognition": {
+        "name": "Reconhecimento por IA"
+      },
+      "animal_protection": {
+        "name": "Proteção de animais"
+      },
+      "border_switch": {
+        "name": "Corte da orla"
+      },
+      "cross_map_border_warning": {
+        "name": "Aviso de limite do mapa"
+      },
+      "move_up_warning": {
+        "name": "Aviso de levantamento"
+      },
+      "rain_sensor": {
+        "name": "Sensor de chuva"
+      },
+      "safer_mode": {
+        "name": "Modo seguro"
+      }
+    },
+    "time": {
+      "animal_protection_end": {
+        "name": "Fim da proteção de animais"
+      },
+      "animal_protection_start": {
+        "name": "Início da proteção de animais"
+      }
+    },
+    "button": {
+      "end_mowing": {
+        "name": "Parar o corte"
+      },
+      "refresh_state": {
+        "name": "Atualizar estado"
+      },
+      "trim_edges": {
+        "name": "Aparar orlas"
+      },
+      "start_debug_capture": {
+        "name": "Iniciar captura de depuração"
+      },
+      "stop_debug_capture": {
+        "name": "Parar captura de depuração"
+      },
+      "export_debug_capture": {
+        "name": "Exportar captura de depuração"
+      },
+      "clear_debug_capture": {
+        "name": "Apagar capturas de depuração"
+      }
+    }
+  }
+}
