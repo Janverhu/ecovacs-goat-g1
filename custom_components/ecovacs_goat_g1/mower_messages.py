@@ -183,16 +183,27 @@ def apply_command_data(state: MowerState, command: str, data: Any) -> MowerState
                     charge_mode=data.get("mode"),
                     activity=MowerActivity.DOCKED if charging else state.activity,
                     schedule_task_running=state.schedule_task_running and not charging,
+                    reported_job_running=state.reported_job_running and not charging,
                 )
         case "getCleanInfo_V2" | "onCleanInfo_V2" | "getCleanInfo" | "onCleanInfo":
             # O-series getCleanInfo stays "idle" during a scheduled job, which
-            # reports through ScheduleTaskInfo instead.
-            if isinstance(data, dict) and (
-                _job_running(data) or not state.schedule_task_running
-            ):
-                state = replace(
-                    _apply_clean_info(state, data), schedule_task_running=False
+            # reports through ScheduleTaskInfo instead. On the O1200 LiDAR Pro
+            # it also says "idle" during an app-started job that onCleanInfo
+            # reports as running, so that reply must not end the job either.
+            # The G1 *_V2 messages keep their validated behaviour.
+            if isinstance(data, dict):
+                running = _job_running(data)
+                held = state.schedule_task_running or (
+                    command == "getCleanInfo" and state.reported_job_running
                 )
+                if running or not held:
+                    state = replace(
+                        _apply_clean_info(state, data),
+                        schedule_task_running=False,
+                        reported_job_running=running
+                        if command == "onCleanInfo"
+                        else state.reported_job_running,
+                    )
         case "getScheduleLatestTask" | "onScheduleLatestTask":
             # O-series lists the upcoming scheduled mows here. The G1 replies
             # with a different shape and is left alone.

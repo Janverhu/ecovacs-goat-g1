@@ -25,10 +25,10 @@ request_live_position_stream:
         boolean:
     duration_seconds:
       name: Duration
-      description: Optional keepalive duration. When set, Home Assistant keeps the app-style map session alive for this many seconds instead of doing a one-shot refresh.
+      description: Optional keepalive duration. When set above zero, Home Assistant keeps the app-style map session alive for this many seconds instead of doing a one-shot refresh. Zero stops a session that is already running.
       selector:
         number:
-          min: 1
+          min: 0
           max: 3600
           mode: box
           unit_of_measurement: s

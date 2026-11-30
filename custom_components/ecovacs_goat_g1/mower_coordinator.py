@@ -929,6 +929,9 @@ class MowerCoordinator(DataUpdateCoordinator[MowerState]):
         """Request fast app-style position updates for a visible live map card."""
         if self._login_is_blocked():
             return
+        if duration_seconds == 0:
+            self._stop_live_position_keepalive()
+            return
         if duration_seconds is not None and duration_seconds > 0:
             self._extend_live_position_keepalive(
                 reason,
@@ -939,6 +942,13 @@ class MowerCoordinator(DataUpdateCoordinator[MowerState]):
 
         await self._async_request_live_position_stream(reason, force=force)
         self.async_set_updated_data(self._compact_live_position_segment(self.data))
+
+    def _stop_live_position_keepalive(self) -> None:
+        """End an explicit keepalive window before its timer runs out."""
+        self._live_position_keepalive_until = None
+        task = self._live_position_keepalive_task
+        if task is not None and not task.done():
+            task.cancel()
 
     def _extend_live_position_keepalive(
         self,
@@ -1751,7 +1761,12 @@ class MowerCoordinator(DataUpdateCoordinator[MowerState]):
             refresh_if_stale=False,
         )
         self.async_set_updated_data(
-            replace(self.data, activity=MowerActivity.IDLE, task_type=None)
+            replace(
+                self.data,
+                activity=MowerActivity.IDLE,
+                task_type=None,
+                reported_job_running=False,
+            )
         )
         self._schedule_outcome_poll(
             "end_mowing",

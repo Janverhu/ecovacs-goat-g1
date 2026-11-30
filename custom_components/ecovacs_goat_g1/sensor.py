@@ -47,6 +47,7 @@ class MowerSensorDescription(SensorEntityDescription):
 
     value_fn: Callable[[MowerState], StateType | datetime]
     attr_fn: Callable[[MowerState], dict[str, Any] | None] | None = None
+    profile_attr_fn: Callable[[CapabilityProfile], dict[str, Any]] | None = None
     exists_fn: Callable[[CapabilityProfile], bool] = lambda _profile: True
 
 
@@ -133,6 +134,8 @@ SENSORS: tuple[MowerSensorDescription, ...] = (
         if state.map.current_position or state.map.trace.chunks
         else None,
         attr_fn=lambda state: state.map.as_dict(),
+        # The card caps zoom and turns the marker by this.
+        profile_attr_fn=lambda profile: {"millimetres": profile.millimetre_map},
         entity_category=EntityCategory.DIAGNOSTIC,
     ),
     MowerSensorDescription(
@@ -259,16 +262,26 @@ class MowerSensor(EcovacsMowerEntity, SensorEntity):
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
         """Return extra state attributes."""
-        if self.entity_description.attr_fn is None:
+        description = self.entity_description
+        if description.attr_fn is None:
             return None
-        return self.entity_description.attr_fn(self.coordinator.data)
+        attributes = description.attr_fn(self.coordinator.data)
+        if description.profile_attr_fn is not None:
+            attributes = {
+                **(attributes or {}),
+                **description.profile_attr_fn(self.coordinator.capability),
+            }
+        return attributes
 
 
 class DebugCaptureSensor(EcovacsMowerEntity, SensorEntity):
     """Expose debug capture status and download URL."""
 
-    _attr_entity_category = EntityCategory.DIAGNOSTIC
-    _attr_name = "Debug capture"
+    entity_description = SensorEntityDescription(
+        key="debug_capture",
+        name="Debug capture",
+        entity_category=EntityCategory.DIAGNOSTIC,
+    )
 
     def __init__(self, coordinator) -> None:
         """Initialize debug capture sensor."""

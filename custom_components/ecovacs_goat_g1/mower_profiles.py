@@ -55,6 +55,7 @@ EDGE_TRIM_LIFESPAN_TYPES = ("blade", "weedRope", "trimmerBrush")
 # The app sent this value when starting a trim on a single-lawn map.
 _EDGE_TRIM_START_VALUE = "reid:1"
 _EDGE_TRIM_VARIANTS = frozenset({VARIANT_O1200_LIDAR_PRO})
+_MILLIMETRE_MAP_VARIANTS = frozenset({VARIANT_O1200_LIDAR_PRO})
 
 
 class MowerFamily(StrEnum):
@@ -107,6 +108,10 @@ class CapabilityProfile:
     edge_trim: bool
     experimental: bool
     label: str
+    # The O1200 LiDAR Pro map is millimetres with the dock at 0,0, and onPos
+    # ``a`` is a math angle (0 east, counter-clockwise). The card zooms and
+    # turns the marker by that. Other models are not confirmed.
+    millimetre_map: bool = False
 
     def clean_body(self, act: str, task_type: str | None = None) -> dict[str, Any]:
         """Return the ``clean`` / ``clean_V2`` body for a mowing action.
@@ -144,6 +149,7 @@ class CapabilityProfile:
             "position_fields": list(self.position_fields),
             "has_lens_brush": self.has_lens_brush,
             "edge_trim": self.edge_trim,
+            "millimetre_map": self.millimetre_map,
             "experimental": self.experimental,
             "label": self.label,
         }
@@ -222,4 +228,6 @@ def profile_for_model(device_name: str | None) -> CapabilityProfile:
     profile = profile_for_family(variant_family(variant))
     if variant in _EDGE_TRIM_VARIANTS:
         profile = replace(profile, edge_trim=True)
+    if variant in _MILLIMETRE_MAP_VARIANTS:
+        profile = replace(profile, millimetre_map=True)
     return profile

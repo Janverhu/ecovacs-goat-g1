@@ -48,15 +48,843 @@ const KEEPALIVE_DURATION_SECONDS = 600;
 const KEEPALIVE_COUNTDOWN_TICK_MS = 1000;
 
 const STATE_META = {
-  mowing: { label: "Mowing", className: "active", icon: "mdi:robot-mower" },
-  paused: { label: "Paused", className: "paused", icon: "mdi:pause-circle" },
-  docked: { label: "Docked", className: "docked", icon: "mdi:home-lightning-bolt" },
-  returning: { label: "Returning", className: "returning", icon: "mdi:home-import-outline" },
-  idle: { label: "Idle", className: "paused", icon: "mdi:map-marker-alert-outline" },
-  error: { label: "Error", className: "error", icon: "mdi:alert-circle" },
-  unavailable: { label: "Unavailable", className: "muted", icon: "mdi:cloud-alert" },
-  unknown: { label: "Unknown", className: "muted", icon: "mdi:help-circle" },
+  mowing: { label: "mowing", className: "active", icon: "mdi:robot-mower" },
+  paused: { label: "paused", className: "paused", icon: "mdi:pause-circle" },
+  docked: { label: "docked", className: "docked", icon: "mdi:home-lightning-bolt" },
+  returning: { label: "returning", className: "returning", icon: "mdi:home-import-outline" },
+  idle: { label: "idle", className: "paused", icon: "mdi:map-marker-alert-outline" },
+  error: { label: "error", className: "error", icon: "mdi:alert-circle" },
+  unavailable: { label: "unavailable", className: "muted", icon: "mdi:cloud-alert" },
+  unknown: { label: "unknown", className: "muted", icon: "mdi:help-circle" },
 };
+
+// Card strings for the official EU languages. English is the fallback.
+// hass.locale.language picks the table; a missing language uses English.
+const I18N = {
+  en: {
+    mowing: "Mowing",
+    paused: "Paused",
+    docked: "Docked",
+    returning: "Returning",
+    idle: "Idle",
+    error: "Error",
+    unavailable: "Unavailable",
+    unknown: "Unknown",
+    mower: "Mower",
+    mowing_area: "Mowing area",
+    progress: "Progress",
+    battery: "Battery",
+    start: "Start",
+    pause: "Pause",
+    resume: "Resume",
+    end: "End",
+    dock: "Dock",
+    cancel_dock: "Cancel Dock",
+    keepalive: "Keepalive",
+    keepalive_help: "Ask the mower for faster map updates, as if its map is open in the ECOVACS app. Press again to stop.",
+    keepalive_stop: "Stop the faster map updates.",
+    cut_direction: "Cut direction",
+    waiting_for_map: "Waiting for live map data",
+    live_map_label: "Live mower map",
+    start_failed: "Mower did not start mowing.",
+    pause_failed: "Mower did not pause.",
+    end_failed: "Mower did not end mowing.",
+    dock_failed: "Mower did not start returning to dock.",
+    cancel_dock_failed: "Mower did not cancel docking.",
+    keepalive_failed: "Could not start mower keepalive.",
+    cut_direction_timeout: "Cut direction did not change to {value} degrees.",
+    cut_direction_rejected: "Could not set cut direction to {value} degrees.",
+  },
+  bg: {
+    mowing: "Коси",
+    paused: "На пауза",
+    docked: "В станцията",
+    returning: "Връща се",
+    idle: "Готова",
+    error: "Грешка",
+    unavailable: "Недостъпна",
+    unknown: "Неизвестно",
+    mower: "Косачка",
+    mowing_area: "Площ",
+    progress: "Напредък",
+    battery: "Батерия",
+    start: "Старт",
+    pause: "Пауза",
+    resume: "Продължи",
+    end: "Край",
+    dock: "Станция",
+    cancel_dock: "Отказ на връщането",
+    keepalive: "Карта на живо",
+    keepalive_help: "Пита за позицията по-често, сякаш картата е отворена в приложението ECOVACS. Натиснете отново, за да спре.",
+    keepalive_stop: "Спиране на по-бързите обновявания на картата.",
+    cut_direction: "Посока на косене",
+    waiting_for_map: "Изчакване на картата",
+    live_map_label: "Карта на косачката на живо",
+    start_failed: "Косачката не започна да коси.",
+    pause_failed: "Косачката не влезе в пауза.",
+    end_failed: "Косачката не прекрати косенето.",
+    dock_failed: "Косачката не тръгна обратно към станцията.",
+    cancel_dock_failed: "Връщането към станцията не беше отменено.",
+    keepalive_failed: "По-бързите обновявания не можаха да се пуснат.",
+    cut_direction_timeout: "Посоката на косене не се смени на {value} градуса.",
+    cut_direction_rejected: "Посоката на косене не можа да се зададе на {value} градуса.",
+  },
+  cs: {
+    mowing: "Seká",
+    paused: "Pozastaveno",
+    docked: "Ve stanici",
+    returning: "Vrací se",
+    idle: "Připraveno",
+    error: "Chyba",
+    unavailable: "Nedostupné",
+    unknown: "Neznámé",
+    mower: "Sekačka",
+    mowing_area: "Plocha",
+    progress: "Průběh",
+    battery: "Baterie",
+    start: "Start",
+    pause: "Pauza",
+    resume: "Pokračovat",
+    end: "Ukončit",
+    dock: "Stanice",
+    cancel_dock: "Zrušit návrat",
+    keepalive: "Živá mapa",
+    keepalive_help: "Ptá se na polohu častěji, jako když je mapa otevřená v aplikaci ECOVACS. Dalším stiskem se zastaví.",
+    keepalive_stop: "Zastavit rychlejší aktualizace mapy.",
+    cut_direction: "Směr sečení",
+    waiting_for_map: "Čeká se na mapu",
+    live_map_label: "Živá mapa sekačky",
+    start_failed: "Sekačka nezačala sekat.",
+    pause_failed: "Sekačka se nepozastavila.",
+    end_failed: "Sekačka sečení neukončila.",
+    dock_failed: "Sekačka nevyjela zpět do stanice.",
+    cancel_dock_failed: "Návrat do stanice nebyl zrušen.",
+    keepalive_failed: "Rychlejší aktualizace mapy se nepodařilo spustit.",
+    cut_direction_timeout: "Směr sečení se nezměnil na {value} stupňů.",
+    cut_direction_rejected: "Směr sečení se nepodařilo nastavit na {value} stupňů.",
+  },
+  da: {
+    mowing: "Klipper",
+    paused: "På pause",
+    docked: "I stationen",
+    returning: "Vender tilbage",
+    idle: "Klar",
+    error: "Fejl",
+    unavailable: "Ikke tilgængelig",
+    unknown: "Ukendt",
+    mower: "Klipper",
+    mowing_area: "Areal",
+    progress: "Forløb",
+    battery: "Batteri",
+    start: "Start",
+    pause: "Pause",
+    resume: "Fortsæt",
+    end: "Afslut",
+    dock: "Station",
+    cancel_dock: "Annuller hjemkørsel",
+    keepalive: "Livekort",
+    keepalive_help: "Beder oftere om positionen, som om kortet er åbent i ECOVACS-appen. Tryk igen for at stoppe.",
+    keepalive_stop: "Stop de hurtigere kortopdateringer.",
+    cut_direction: "Klipperetning",
+    waiting_for_map: "Venter på kortet",
+    live_map_label: "Livekort for klipperen",
+    start_failed: "Klipperen begyndte ikke at klippe.",
+    pause_failed: "Klipperen gik ikke på pause.",
+    end_failed: "Klipperen afsluttede ikke klipningen.",
+    dock_failed: "Klipperen begyndte ikke at køre hjem til stationen.",
+    cancel_dock_failed: "Hjemkørslen blev ikke annulleret.",
+    keepalive_failed: "Det var ikke muligt at bede om hurtigere opdateringer.",
+    cut_direction_timeout: "Klipperetningen blev ikke ændret til {value} grader.",
+    cut_direction_rejected: "Klipperetningen kunne ikke sættes til {value} grader.",
+  },
+  de: {
+    mowing: "Mäht",
+    paused: "Pausiert",
+    docked: "In der Station",
+    returning: "Fährt zurück",
+    idle: "Bereit",
+    error: "Fehler",
+    unavailable: "Nicht verfügbar",
+    unknown: "Unbekannt",
+    mower: "Mähroboter",
+    mowing_area: "Mähfläche",
+    progress: "Fortschritt",
+    battery: "Akku",
+    start: "Start",
+    pause: "Pause",
+    resume: "Fortsetzen",
+    end: "Beenden",
+    dock: "Zur Station",
+    cancel_dock: "Rückkehr abbrechen",
+    keepalive: "Live halten",
+    keepalive_help: "Fordert schnellere Kartenupdates an, als wäre die Karte in der ECOVACS-App offen. Erneut drücken, um zu beenden.",
+    keepalive_stop: "Schnellere Kartenupdates beenden.",
+    cut_direction: "Mährichtung",
+    waiting_for_map: "Warte auf Live-Kartendaten",
+    live_map_label: "Live-Karte des Mähroboters",
+    start_failed: "Der Mähroboter hat nicht mit dem Mähen begonnen.",
+    pause_failed: "Der Mähroboter wurde nicht pausiert.",
+    end_failed: "Der Mähroboter hat das Mähen nicht beendet.",
+    dock_failed: "Der Mähroboter ist nicht zur Station zurückgefahren.",
+    cancel_dock_failed: "Die Rückkehr zur Station wurde nicht abgebrochen.",
+    keepalive_failed: "Live-Verbindung zum Mähroboter konnte nicht gestartet werden.",
+    cut_direction_timeout: "Mährichtung hat sich nicht auf {value} Grad geändert.",
+    cut_direction_rejected: "Mährichtung konnte nicht auf {value} Grad gesetzt werden.",
+  },
+  el: {
+    mowing: "Κουρεύει",
+    paused: "Σε παύση",
+    docked: "Στη βάση",
+    returning: "Επιστρέφει",
+    idle: "Έτοιμο",
+    error: "Σφάλμα",
+    unavailable: "Μη διαθέσιμο",
+    unknown: "Άγνωστο",
+    mower: "Χλοοκοπτικό",
+    mowing_area: "Επιφάνεια",
+    progress: "Πρόοδος",
+    battery: "Μπαταρία",
+    start: "Έναρξη",
+    pause: "Παύση",
+    resume: "Συνέχεια",
+    end: "Τέλος",
+    dock: "Βάση",
+    cancel_dock: "Ακύρωση επιστροφής",
+    keepalive: "Ζωντανός χάρτης",
+    keepalive_help: "Ζητά τη θέση πιο συχνά, σαν ο χάρτης να είναι ανοιχτός στην εφαρμογή ECOVACS. Πατήστε ξανά για διακοπή.",
+    keepalive_stop: "Διακοπή των γρήγορων ενημερώσεων χάρτη.",
+    cut_direction: "Κατεύθυνση κοπής",
+    waiting_for_map: "Αναμονή για τον χάρτη",
+    live_map_label: "Ζωντανός χάρτης του χλοοκοπτικού",
+    start_failed: "Το χλοοκοπτικό δεν άρχισε να κουρεύει.",
+    pause_failed: "Το χλοοκοπτικό δεν μπήκε σε παύση.",
+    end_failed: "Το χλοοκοπτικό δεν τερμάτισε το κούρεμα.",
+    dock_failed: "Το χλοοκοπτικό δεν ξεκίνησε την επιστροφή στη βάση.",
+    cancel_dock_failed: "Η επιστροφή στη βάση δεν ακυρώθηκε.",
+    keepalive_failed: "Δεν ήταν δυνατή η αίτηση πιο γρήγορων ενημερώσεων.",
+    cut_direction_timeout: "Η κατεύθυνση κοπής δεν άλλαξε σε {value} μοίρες.",
+    cut_direction_rejected: "Δεν ήταν δυνατή η ρύθμιση της κατεύθυνσης κοπής στις {value} μοίρες.",
+  },
+  es: {
+    mowing: "Cortando",
+    paused: "En pausa",
+    docked: "En la base",
+    returning: "Volviendo",
+    idle: "Listo",
+    error: "Error",
+    unavailable: "No disponible",
+    unknown: "Desconocido",
+    mower: "Robot cortacésped",
+    mowing_area: "Superficie",
+    progress: "Progreso",
+    battery: "Batería",
+    start: "Iniciar",
+    pause: "Pausa",
+    resume: "Reanudar",
+    end: "Terminar",
+    dock: "Base",
+    cancel_dock: "Cancelar regreso",
+    keepalive: "Mapa en directo",
+    keepalive_help: "Pide la posición más a menudo, como si el mapa estuviera abierto en la aplicación ECOVACS. Púlsalo otra vez para parar.",
+    keepalive_stop: "Parar las actualizaciones rápidas del mapa.",
+    cut_direction: "Dirección de corte",
+    waiting_for_map: "Esperando el mapa",
+    live_map_label: "Mapa en directo del robot",
+    start_failed: "El robot no ha empezado a cortar.",
+    pause_failed: "El robot no se ha puesto en pausa.",
+    end_failed: "El robot no ha terminado el corte.",
+    dock_failed: "El robot no ha vuelto hacia la base.",
+    cancel_dock_failed: "No se ha cancelado el regreso a la base.",
+    keepalive_failed: "No se han podido pedir actualizaciones más rápidas.",
+    cut_direction_timeout: "La dirección de corte no ha pasado a {value} grados.",
+    cut_direction_rejected: "No se ha podido poner la dirección de corte en {value} grados.",
+  },
+  et: {
+    mowing: "Niidab",
+    paused: "Peatatud",
+    docked: "Jaamas",
+    returning: "Naaseb",
+    idle: "Valmis",
+    error: "Viga",
+    unavailable: "Pole saadaval",
+    unknown: "Teadmata",
+    mower: "Niiduk",
+    mowing_area: "Pindala",
+    progress: "Edenemine",
+    battery: "Aku",
+    start: "Käivita",
+    pause: "Paus",
+    resume: "Jätka",
+    end: "Lõpeta",
+    dock: "Jaam",
+    cancel_dock: "Tühista naasmine",
+    keepalive: "Reaalajas kaart",
+    keepalive_help: "Küsib asukohta sagedamini, justkui oleks kaart ECOVACSi rakenduses avatud. Peatamiseks vajutage uuesti.",
+    keepalive_stop: "Peata kiiremad kaardivärskendused.",
+    cut_direction: "Niitmissuund",
+    waiting_for_map: "Ootan kaarti",
+    live_map_label: "Niiduki reaalajas kaart",
+    start_failed: "Niiduk ei hakanud niitma.",
+    pause_failed: "Niidukit ei peatatud.",
+    end_failed: "Niiduk ei lõpetanud niitmist.",
+    dock_failed: "Niiduk ei hakanud jaama tagasi minema.",
+    cancel_dock_failed: "Naasmist jaama ei tühistatud.",
+    keepalive_failed: "Kiiremaid värskendusi ei õnnestunud käivitada.",
+    cut_direction_timeout: "Niitmissuund ei muutunud {value} kraadile.",
+    cut_direction_rejected: "Niitmissuunda ei õnnestunud seada {value} kraadile.",
+  },
+  fi: {
+    mowing: "Leikkaa",
+    paused: "Tauolla",
+    docked: "Asemassa",
+    returning: "Palaa",
+    idle: "Valmis",
+    error: "Virhe",
+    unavailable: "Ei käytettävissä",
+    unknown: "Tuntematon",
+    mower: "Leikkuri",
+    mowing_area: "Ala",
+    progress: "Eteneminen",
+    battery: "Akku",
+    start: "Käynnistä",
+    pause: "Tauko",
+    resume: "Jatka",
+    end: "Lopeta",
+    dock: "Asema",
+    cancel_dock: "Peruuta paluu",
+    keepalive: "Live-kartta",
+    keepalive_help: "Pyytää sijaintia useammin, aivan kuin kartta olisi auki ECOVACS-sovelluksessa. Pysäytä painamalla uudelleen.",
+    keepalive_stop: "Pysäytä nopeammat karttapäivitykset.",
+    cut_direction: "Leikkuusuunta",
+    waiting_for_map: "Odotetaan karttaa",
+    live_map_label: "Leikkurin live-kartta",
+    start_failed: "Leikkuri ei alkanut leikata.",
+    pause_failed: "Leikkuri ei mennyt tauolle.",
+    end_failed: "Leikkuri ei lopettanut leikkuuta.",
+    dock_failed: "Leikkuri ei lähtenyt takaisin asemaan.",
+    cancel_dock_failed: "Paluuta asemaan ei peruttu.",
+    keepalive_failed: "Nopeampia päivityksiä ei voitu pyytää.",
+    cut_direction_timeout: "Leikkuusuunta ei vaihtunut {value} asteeseen.",
+    cut_direction_rejected: "Leikkuusuuntaa ei voitu asettaa {value} asteeseen.",
+  },
+  fr: {
+    mowing: "En tonte",
+    paused: "En pause",
+    docked: "À la station",
+    returning: "Retour",
+    idle: "Prêt",
+    error: "Erreur",
+    unavailable: "Indisponible",
+    unknown: "Inconnu",
+    mower: "Tondeuse",
+    mowing_area: "Surface",
+    progress: "Progression",
+    battery: "Batterie",
+    start: "Démarrer",
+    pause: "Pause",
+    resume: "Reprendre",
+    end: "Terminer",
+    dock: "Station",
+    cancel_dock: "Annuler le retour",
+    keepalive: "Carte en direct",
+    keepalive_help: "Demande la position plus souvent, comme si la carte était ouverte dans l'application ECOVACS. Appuyez encore pour arrêter.",
+    keepalive_stop: "Arrêter les mises à jour rapides de la carte.",
+    cut_direction: "Sens de coupe",
+    waiting_for_map: "En attente de la carte",
+    live_map_label: "Carte en direct de la tondeuse",
+    start_failed: "La tondeuse n'a pas commencé à tondre.",
+    pause_failed: "La tondeuse ne s'est pas mise en pause.",
+    end_failed: "La tondeuse n'a pas terminé la tonte.",
+    dock_failed: "La tondeuse n'est pas repartie vers la station.",
+    cancel_dock_failed: "Le retour à la station n'a pas été annulé.",
+    keepalive_failed: "Impossible de demander des mises à jour plus rapides.",
+    cut_direction_timeout: "Le sens de coupe n'est pas passé à {value} degrés.",
+    cut_direction_rejected: "Impossible de régler le sens de coupe sur {value} degrés.",
+  },
+  ga: {
+    mowing: "Ag lomairt",
+    paused: "Ar sos",
+    docked: "Sa stáisiún",
+    returning: "Ag filleadh",
+    idle: "Réidh",
+    error: "Earráid",
+    unavailable: "Níl sé ar fáil",
+    unknown: "Anaithnid",
+    mower: "Lomairé",
+    mowing_area: "Achar",
+    progress: "Dul chun cinn",
+    battery: "Ceallra",
+    start: "Tosaigh",
+    pause: "Sos",
+    resume: "Atosaigh",
+    end: "Críochnaigh",
+    dock: "Stáisiún",
+    cancel_dock: "Cealaigh an filleadh",
+    keepalive: "Léarscáil bheo",
+    keepalive_help: "Iarrann sé an suíomh níos minice, amhail is go bhfuil an léarscáil oscailte san aip ECOVACS. Brúigh arís chun stopadh.",
+    keepalive_stop: "Stop na nuashonruithe mapa níos tapa.",
+    cut_direction: "Treo gearrtha",
+    waiting_for_map: "Ag fanacht leis an léarscáil",
+    live_map_label: "Léarscáil bheo an lomairé",
+    start_failed: "Níor thosaigh an lomairé ag lomairt.",
+    pause_failed: "Níor cuireadh an lomairé ar sos.",
+    end_failed: "Níor chríochnaigh an lomairé an lomairt.",
+    dock_failed: "Níor thosaigh an lomairé ag filleadh ar an stáisiún.",
+    cancel_dock_failed: "Níor cealaíodh an filleadh ar an stáisiún.",
+    keepalive_failed: "Níorbh fhéidir nuashonruithe níos tapa a iarraidh.",
+    cut_direction_timeout: "Níor athraigh an treo gearrtha go {value} céim.",
+    cut_direction_rejected: "Níorbh fhéidir an treo gearrtha a shocrú ar {value} céim.",
+  },
+  hr: {
+    mowing: "Kosi",
+    paused: "Pauzirano",
+    docked: "U stanici",
+    returning: "Vraća se",
+    idle: "Spremna",
+    error: "Pogreška",
+    unavailable: "Nedostupno",
+    unknown: "Nepoznato",
+    mower: "Kosilica",
+    mowing_area: "Površina",
+    progress: "Napredak",
+    battery: "Baterija",
+    start: "Pokreni",
+    pause: "Pauza",
+    resume: "Nastavi",
+    end: "Završi",
+    dock: "Stanica",
+    cancel_dock: "Odustani od povratka",
+    keepalive: "Karta uživo",
+    keepalive_help: "Češće traži položaj, kao da je karta otvorena u aplikaciji ECOVACS. Pritisnite ponovno za zaustavljanje.",
+    keepalive_stop: "Zaustavi brža osvježavanja karte.",
+    cut_direction: "Smjer košnje",
+    waiting_for_map: "Čeka se karta",
+    live_map_label: "Karta kosilice uživo",
+    start_failed: "Kosilica nije počela kositi.",
+    pause_failed: "Kosilica nije pauzirana.",
+    end_failed: "Kosilica nije završila košnju.",
+    dock_failed: "Kosilica nije krenula natrag u stanicu.",
+    cancel_dock_failed: "Povratak u stanicu nije otkazan.",
+    keepalive_failed: "Brža osvježavanja nisu se mogla pokrenuti.",
+    cut_direction_timeout: "Smjer košnje nije promijenjen na {value} stupnjeva.",
+    cut_direction_rejected: "Smjer košnje nije se mogao postaviti na {value} stupnjeva.",
+  },
+  hu: {
+    mowing: "Nyír",
+    paused: "Szüneteltetve",
+    docked: "A töltőn",
+    returning: "Visszatér",
+    idle: "Kész",
+    error: "Hiba",
+    unavailable: "Nem érhető el",
+    unknown: "Ismeretlen",
+    mower: "Fűnyíró",
+    mowing_area: "Terület",
+    progress: "Állapot",
+    battery: "Akku",
+    start: "Indítás",
+    pause: "Szünet",
+    resume: "Folytatás",
+    end: "Befejezés",
+    dock: "Töltő",
+    cancel_dock: "Visszatérés megszakítása",
+    keepalive: "Élő térkép",
+    keepalive_help: "Gyakrabban kéri a helyzetet, mintha a térkép nyitva lenne az ECOVACS alkalmazásban. Újra megnyomva leáll.",
+    keepalive_stop: "A gyorsabb térképfrissítés leállítása.",
+    cut_direction: "Vágás iránya",
+    waiting_for_map: "Várakozás a térképre",
+    live_map_label: "A fűnyíró élő térképe",
+    start_failed: "A fűnyíró nem kezdte el a nyírást.",
+    pause_failed: "A fűnyíró nem állt szünetre.",
+    end_failed: "A fűnyíró nem fejezte be a nyírást.",
+    dock_failed: "A fűnyíró nem indult vissza a töltőre.",
+    cancel_dock_failed: "A visszatérés a töltőre nem lett megszakítva.",
+    keepalive_failed: "A gyorsabb frissítést nem sikerült elindítani.",
+    cut_direction_timeout: "A vágás iránya nem váltott {value} fokra.",
+    cut_direction_rejected: "A vágás irányát nem sikerült {value} fokra állítani.",
+  },
+  it: {
+    mowing: "In taglio",
+    paused: "In pausa",
+    docked: "Alla base",
+    returning: "In rientro",
+    idle: "Pronto",
+    error: "Errore",
+    unavailable: "Non disponibile",
+    unknown: "Sconosciuto",
+    mower: "Tagliaerba",
+    mowing_area: "Superficie",
+    progress: "Avanzamento",
+    battery: "Batteria",
+    start: "Avvia",
+    pause: "Pausa",
+    resume: "Riprendi",
+    end: "Termina",
+    dock: "Base",
+    cancel_dock: "Annulla il rientro",
+    keepalive: "Mappa in diretta",
+    keepalive_help: "Chiede la posizione più spesso, come se la mappa fosse aperta nell'app ECOVACS. Premi di nuovo per fermare.",
+    keepalive_stop: "Ferma gli aggiornamenti rapidi della mappa.",
+    cut_direction: "Direzione di taglio",
+    waiting_for_map: "In attesa della mappa",
+    live_map_label: "Mappa in diretta del tagliaerba",
+    start_failed: "Il tagliaerba non ha iniziato a tagliare.",
+    pause_failed: "Il tagliaerba non è andato in pausa.",
+    end_failed: "Il tagliaerba non ha terminato il taglio.",
+    dock_failed: "Il tagliaerba non è rientrato verso la base.",
+    cancel_dock_failed: "Il rientro alla base non è stato annullato.",
+    keepalive_failed: "Impossibile chiedere aggiornamenti più rapidi.",
+    cut_direction_timeout: "La direzione di taglio non è passata a {value} gradi.",
+    cut_direction_rejected: "Impossibile impostare la direzione di taglio su {value} gradi.",
+  },
+  lt: {
+    mowing: "Pjauna",
+    paused: "Pristabdyta",
+    docked: "Stotelėje",
+    returning: "Grįžta",
+    idle: "Paruošta",
+    error: "Klaida",
+    unavailable: "Nepasiekiama",
+    unknown: "Nežinoma",
+    mower: "Vejapjovė",
+    mowing_area: "Plotas",
+    progress: "Eiga",
+    battery: "Akumuliatorius",
+    start: "Pradėti",
+    pause: "Pauzė",
+    resume: "Tęsti",
+    end: "Baigti",
+    dock: "Stotelė",
+    cancel_dock: "Atšaukti grįžimą",
+    keepalive: "Tiesioginis žemėlapis",
+    keepalive_help: "Dažniau klausia padėties, tarsi žemėlapis būtų atidarytas ECOVACS programoje. Paspauskite dar kartą, kad sustabdytumėte.",
+    keepalive_stop: "Sustabdyti spartesnius žemėlapio naujinimus.",
+    cut_direction: "Pjovimo kryptis",
+    waiting_for_map: "Laukiama žemėlapio",
+    live_map_label: "Vejapjovės tiesioginis žemėlapis",
+    start_failed: "Vejapjovė nepradėjo pjauti.",
+    pause_failed: "Vejapjovė nebuvo pristabdyta.",
+    end_failed: "Vejapjovė nebaigė pjovimo.",
+    dock_failed: "Vejapjovė nepajudėjo atgal į stotelę.",
+    cancel_dock_failed: "Grįžimas į stotelę nebuvo atšauktas.",
+    keepalive_failed: "Spartesnių naujinimų nepavyko įjungti.",
+    cut_direction_timeout: "Pjovimo kryptis nepasikeitė į {value} laipsnius.",
+    cut_direction_rejected: "Pjovimo krypties nepavyko nustatyti į {value} laipsnius.",
+  },
+  lv: {
+    mowing: "Pļauj",
+    paused: "Pauzēta",
+    docked: "Stacijā",
+    returning: "Atgriežas",
+    idle: "Gatava",
+    error: "Kļūda",
+    unavailable: "Nav pieejama",
+    unknown: "Nezināms",
+    mower: "Pļāvējs",
+    mowing_area: "Platība",
+    progress: "Progress",
+    battery: "Akumulators",
+    start: "Sākt",
+    pause: "Pauze",
+    resume: "Turpināt",
+    end: "Beigt",
+    dock: "Stacija",
+    cancel_dock: "Atcelt atgriešanos",
+    keepalive: "Tiešraides karte",
+    keepalive_help: "Biežāk prasa atrašanās vietu, it kā karte būtu atvērta ECOVACS lietotnē. Nospiediet vēlreiz, lai apturētu.",
+    keepalive_stop: "Apturēt ātrākos kartes atjauninājumus.",
+    cut_direction: "Pļaušanas virziens",
+    waiting_for_map: "Gaida karti",
+    live_map_label: "Pļāvēja tiešraides karte",
+    start_failed: "Pļāvējs nesāka pļaut.",
+    pause_failed: "Pļāvējs netika pauzēts.",
+    end_failed: "Pļāvējs nepabeidza pļaušanu.",
+    dock_failed: "Pļāvējs nesāka atgriezties stacijā.",
+    cancel_dock_failed: "Atgriešanās stacijā netika atcelta.",
+    keepalive_failed: "Ātrākos atjauninājumus neizdevās ieslēgt.",
+    cut_direction_timeout: "Pļaušanas virziens nemainījās uz {value} grādiem.",
+    cut_direction_rejected: "Pļaušanas virzienu neizdevās iestatīt uz {value} grādiem.",
+  },
+  mt: {
+    mowing: "Qed jaħsad",
+    paused: "F'pawża",
+    docked: "Fl-istazzjon",
+    returning: "Qed jerġa' lura",
+    idle: "Lest",
+    error: "Żball",
+    unavailable: "Mhux disponibbli",
+    unknown: "Mhux magħruf",
+    mower: "Robot tal-ħaxix",
+    mowing_area: "Erja",
+    progress: "Progress",
+    battery: "Batterija",
+    start: "Ibda",
+    pause: "Pawża",
+    resume: "Kompli",
+    end: "Temm",
+    dock: "Stazzjon",
+    cancel_dock: "Ikkanċella r-ritorn",
+    keepalive: "Mappa diretta",
+    keepalive_help: "Jitlob il-pożizzjoni aktar spiss, bħallikieku l-mappa miftuħa fl-app tal-ECOVACS. Agħfas mill-ġdid biex tieqaf.",
+    keepalive_stop: "Waqqaf l-aġġornamenti aktar mgħaġġla tal-mappa.",
+    cut_direction: "Direzzjoni tal-qtugħ",
+    waiting_for_map: "Qed nistenna l-mappa",
+    live_map_label: "Mappa diretta tar-robot",
+    start_failed: "Ir-robot ma bediex jaħsad.",
+    pause_failed: "Ir-robot ma waqafx.",
+    end_failed: "Ir-robot ma temmx il-ħsad.",
+    dock_failed: "Ir-robot ma bediex jerġa' lura lejn l-istazzjon.",
+    cancel_dock_failed: "Ir-ritorn lejn l-istazzjon ma ġiex ikkanċellat.",
+    keepalive_failed: "L-aġġornamenti aktar mgħaġġla ma setgħux jinbdew.",
+    cut_direction_timeout: "Id-direzzjoni tal-qtugħ ma nbidlitx għal {value} gradi.",
+    cut_direction_rejected: "Id-direzzjoni tal-qtugħ ma setgħetx tiġi ssettjata għal {value} gradi.",
+  },
+  nl: {
+    mowing: "Maait",
+    paused: "Gepauzeerd",
+    docked: "Op het station",
+    returning: "Keert terug",
+    idle: "Klaar",
+    error: "Fout",
+    unavailable: "Niet beschikbaar",
+    unknown: "Onbekend",
+    mower: "Maaier",
+    mowing_area: "Oppervlak",
+    progress: "Voortgang",
+    battery: "Accu",
+    start: "Start",
+    pause: "Pauze",
+    resume: "Hervat",
+    end: "Beëindigen",
+    dock: "Station",
+    cancel_dock: "Terugkeer annuleren",
+    keepalive: "Live kaart",
+    keepalive_help: "Vraagt vaker de positie op, alsof de kaart openstaat in de ECOVACS-app. Druk nog eens om te stoppen.",
+    keepalive_stop: "Stop de snellere kaartupdates.",
+    cut_direction: "Maairichting",
+    waiting_for_map: "Wachten op de kaart",
+    live_map_label: "Live kaart van de maaier",
+    start_failed: "De maaier is niet begonnen met maaien.",
+    pause_failed: "De maaier is niet gepauzeerd.",
+    end_failed: "De maaier heeft het maaien niet beëindigd.",
+    dock_failed: "De maaier is niet naar het station teruggegaan.",
+    cancel_dock_failed: "De terugkeer naar het station is niet geannuleerd.",
+    keepalive_failed: "Snellere kaartupdates konden niet worden gestart.",
+    cut_direction_timeout: "De maairichting is niet gewijzigd naar {value} graden.",
+    cut_direction_rejected: "De maairichting kon niet op {value} graden worden gezet.",
+  },
+  pl: {
+    mowing: "Kosi",
+    paused: "Wstrzymana",
+    docked: "W stacji",
+    returning: "Wraca",
+    idle: "Gotowa",
+    error: "Błąd",
+    unavailable: "Niedostępna",
+    unknown: "Nieznany",
+    mower: "Kosiarka",
+    mowing_area: "Powierzchnia",
+    progress: "Postęp",
+    battery: "Bateria",
+    start: "Start",
+    pause: "Pauza",
+    resume: "Wznów",
+    end: "Zakończ",
+    dock: "Stacja",
+    cancel_dock: "Anuluj powrót",
+    keepalive: "Mapa na żywo",
+    keepalive_help: "Pyta o pozycję częściej, tak jak przy otwartej mapie w aplikacji ECOVACS. Naciśnij ponownie, aby zatrzymać.",
+    keepalive_stop: "Zatrzymaj szybsze aktualizacje mapy.",
+    cut_direction: "Kierunek koszenia",
+    waiting_for_map: "Oczekiwanie na mapę",
+    live_map_label: "Mapa kosiarki na żywo",
+    start_failed: "Kosiarka nie zaczęła kosić.",
+    pause_failed: "Kosiarka nie została wstrzymana.",
+    end_failed: "Kosiarka nie zakończyła koszenia.",
+    dock_failed: "Kosiarka nie ruszyła z powrotem do stacji.",
+    cancel_dock_failed: "Powrót do stacji nie został anulowany.",
+    keepalive_failed: "Nie udało się włączyć szybszych aktualizacji mapy.",
+    cut_direction_timeout: "Kierunek koszenia nie zmienił się na {value} stopni.",
+    cut_direction_rejected: "Nie udało się ustawić kierunku koszenia na {value} stopni.",
+  },
+  pt: {
+    mowing: "A cortar",
+    paused: "Em pausa",
+    docked: "Na base",
+    returning: "A regressar",
+    idle: "Pronto",
+    error: "Erro",
+    unavailable: "Indisponível",
+    unknown: "Desconhecido",
+    mower: "Corta-relva",
+    mowing_area: "Área",
+    progress: "Progresso",
+    battery: "Bateria",
+    start: "Iniciar",
+    pause: "Pausa",
+    resume: "Retomar",
+    end: "Terminar",
+    dock: "Base",
+    cancel_dock: "Cancelar o regresso",
+    keepalive: "Mapa em direto",
+    keepalive_help: "Pede a posição mais vezes, como se o mapa estivesse aberto na aplicação ECOVACS. Prima outra vez para parar.",
+    keepalive_stop: "Parar as atualizações rápidas do mapa.",
+    cut_direction: "Direção de corte",
+    waiting_for_map: "À espera do mapa",
+    live_map_label: "Mapa em direto do corta-relva",
+    start_failed: "O corta-relva não começou a cortar.",
+    pause_failed: "O corta-relva não entrou em pausa.",
+    end_failed: "O corta-relva não terminou o corte.",
+    dock_failed: "O corta-relva não regressou para a base.",
+    cancel_dock_failed: "O regresso à base não foi cancelado.",
+    keepalive_failed: "Não foi possível pedir atualizações mais rápidas.",
+    cut_direction_timeout: "A direção de corte não passou para {value} graus.",
+    cut_direction_rejected: "Não foi possível definir a direção de corte para {value} graus.",
+  },
+  ro: {
+    mowing: "Tunde",
+    paused: "În pauză",
+    docked: "În stație",
+    returning: "Se întoarce",
+    idle: "Gata",
+    error: "Eroare",
+    unavailable: "Indisponibil",
+    unknown: "Necunoscut",
+    mower: "Mașină de tuns",
+    mowing_area: "Suprafață",
+    progress: "Progres",
+    battery: "Baterie",
+    start: "Pornește",
+    pause: "Pauză",
+    resume: "Reia",
+    end: "Oprește",
+    dock: "Stație",
+    cancel_dock: "Anulează întoarcerea",
+    keepalive: "Hartă live",
+    keepalive_help: "Cere poziția mai des, ca și cum harta ar fi deschisă în aplicația ECOVACS. Apăsați din nou pentru a opri.",
+    keepalive_stop: "Opriți actualizările rapide ale hărții.",
+    cut_direction: "Direcție de tăiere",
+    waiting_for_map: "Se așteaptă harta",
+    live_map_label: "Harta live a mașinii de tuns",
+    start_failed: "Mașina de tuns nu a început să tundă.",
+    pause_failed: "Mașina de tuns nu a intrat în pauză.",
+    end_failed: "Mașina de tuns nu a oprit tunderea.",
+    dock_failed: "Mașina de tuns nu a pornit înapoi spre stație.",
+    cancel_dock_failed: "Întoarcerea la stație nu a fost anulată.",
+    keepalive_failed: "Nu s-au putut cere actualizări mai rapide.",
+    cut_direction_timeout: "Direcția de tăiere nu a trecut la {value} grade.",
+    cut_direction_rejected: "Nu s-a putut seta direcția de tăiere la {value} grade.",
+  },
+  sk: {
+    mowing: "Kosí",
+    paused: "Pozastavené",
+    docked: "V stanici",
+    returning: "Vracia sa",
+    idle: "Pripravené",
+    error: "Chyba",
+    unavailable: "Nedostupné",
+    unknown: "Neznáme",
+    mower: "Kosačka",
+    mowing_area: "Plocha",
+    progress: "Priebeh",
+    battery: "Batéria",
+    start: "Štart",
+    pause: "Pauza",
+    resume: "Pokračovať",
+    end: "Ukončiť",
+    dock: "Stanica",
+    cancel_dock: "Zrušiť návrat",
+    keepalive: "Živá mapa",
+    keepalive_help: "Pýta sa na polohu častejšie, ako keď je mapa otvorená v aplikácii ECOVACS. Ďalším stlačením sa zastaví.",
+    keepalive_stop: "Zastaviť rýchlejšie aktualizácie mapy.",
+    cut_direction: "Smer kosenia",
+    waiting_for_map: "Čaká sa na mapu",
+    live_map_label: "Živá mapa kosačky",
+    start_failed: "Kosačka nezačala kosiť.",
+    pause_failed: "Kosačka sa nepozastavila.",
+    end_failed: "Kosačka kosenie neukončila.",
+    dock_failed: "Kosačka sa nevydala späť do stanice.",
+    cancel_dock_failed: "Návrat do stanice nebol zrušený.",
+    keepalive_failed: "Rýchlejšie aktualizácie mapy sa nepodarilo spustiť.",
+    cut_direction_timeout: "Smer kosenia sa nezmenil na {value} stupňov.",
+    cut_direction_rejected: "Smer kosenia sa nepodarilo nastaviť na {value} stupňov.",
+  },
+  sl: {
+    mowing: "Kosi",
+    paused: "Zaustavljeno",
+    docked: "V postaji",
+    returning: "Vrača se",
+    idle: "Pripravljena",
+    error: "Napaka",
+    unavailable: "Ni na voljo",
+    unknown: "Neznano",
+    mower: "Kosilnica",
+    mowing_area: "Površina",
+    progress: "Napredek",
+    battery: "Baterija",
+    start: "Zaženi",
+    pause: "Premor",
+    resume: "Nadaljuj",
+    end: "Končaj",
+    dock: "Postaja",
+    cancel_dock: "Prekliči vrnitev",
+    keepalive: "Zemljevid v živo",
+    keepalive_help: "Pogosteje vpraša za lego, kot da je zemljevid odprt v aplikaciji ECOVACS. Znova pritisnite za ustavitev.",
+    keepalive_stop: "Ustavi hitrejše posodobitve zemljevida.",
+    cut_direction: "Smer košnje",
+    waiting_for_map: "Čakanje na zemljevid",
+    live_map_label: "Zemljevid kosilnice v živo",
+    start_failed: "Kosilnica ni začela kositi.",
+    pause_failed: "Kosilnica se ni zaustavila.",
+    end_failed: "Kosilnica ni končala košnje.",
+    dock_failed: "Kosilnica se ni odpravila nazaj v postajo.",
+    cancel_dock_failed: "Vrnitev v postajo ni bila preklicana.",
+    keepalive_failed: "Hitrejših posodobitev ni bilo mogoče zagnati.",
+    cut_direction_timeout: "Smer košnje se ni spremenila na {value} stopinj.",
+    cut_direction_rejected: "Smeri košnje ni bilo mogoče nastaviti na {value} stopinj.",
+  },
+  sv: {
+    mowing: "Klipper",
+    paused: "Pausad",
+    docked: "I stationen",
+    returning: "Återvänder",
+    idle: "Redo",
+    error: "Fel",
+    unavailable: "Inte tillgänglig",
+    unknown: "Okänd",
+    mower: "Klippare",
+    mowing_area: "Yta",
+    progress: "Förlopp",
+    battery: "Batteri",
+    start: "Starta",
+    pause: "Pausa",
+    resume: "Fortsätt",
+    end: "Avsluta",
+    dock: "Station",
+    cancel_dock: "Avbryt återgång",
+    keepalive: "Livekarta",
+    keepalive_help: "Ber om positionen oftare, som om kartan är öppen i ECOVACS-appen. Tryck igen för att stoppa.",
+    keepalive_stop: "Stoppa de snabbare kartuppdateringarna.",
+    cut_direction: "Klippriktning",
+    waiting_for_map: "Väntar på kartan",
+    live_map_label: "Livekarta för klipparen",
+    start_failed: "Klipparen började inte klippa.",
+    pause_failed: "Klipparen pausades inte.",
+    end_failed: "Klipparen avslutade inte klippningen.",
+    dock_failed: "Klipparen började inte återvända till stationen.",
+    cancel_dock_failed: "Återgången till stationen avbröts inte.",
+    keepalive_failed: "Det gick inte att be om snabbare uppdateringar.",
+    cut_direction_timeout: "Klippriktningen ändrades inte till {value} grader.",
+    cut_direction_rejected: "Det gick inte att ställa in klippriktningen på {value} grader.",
+  },
+};
+
+// O-series maps are millimetres. Below this span the card is zoomed onto the
+// dock and the first few metres, which makes the marker jump. 8 m is enough
+// to leave the dock without filling the card.
+const MILLIMETRE_MIN_SPAN = 8000;
+// A step shorter than this is noise, not the direction of travel.
+const MILLIMETRE_HEADING_LOOKBACK = 800;
 
 const ACTION_OUTCOMES = {
   start: {
@@ -67,7 +895,7 @@ const ACTION_OUTCOMES = {
     expectedStates: ["mowing"],
     retryAfterMs: 5000,
     timeoutMs: 18000,
-    failureMessage: "Mower did not start mowing.",
+    failureMessage: "start_failed",
   },
   pause: {
     domain: "lawn_mower",
@@ -77,7 +905,7 @@ const ACTION_OUTCOMES = {
     expectedStates: ["paused"],
     retryAfterMs: 5000,
     timeoutMs: 18000,
-    failureMessage: "Mower did not pause.",
+    failureMessage: "pause_failed",
   },
   end: {
     domain: "button",
@@ -87,7 +915,7 @@ const ACTION_OUTCOMES = {
     expectedStates: ["idle", "docked"],
     retryAfterMs: 5000,
     timeoutMs: 18000,
-    failureMessage: "Mower did not end mowing.",
+    failureMessage: "end_failed",
   },
   dock: {
     domain: "lawn_mower",
@@ -98,7 +926,7 @@ const ACTION_OUTCOMES = {
     settlingStates: ["returning"],
     retryAfterMs: 5000,
     timeoutMs: 240000,
-    failureMessage: "Mower did not start returning to dock.",
+    failureMessage: "dock_failed",
   },
   cancel_dock: {
     domain: "lawn_mower",
@@ -108,7 +936,7 @@ const ACTION_OUTCOMES = {
     expectedStates: ["paused", "mowing", "idle"],
     retryAfterMs: 5000,
     timeoutMs: 30000,
-    failureMessage: "Mower did not cancel docking.",
+    failureMessage: "cancel_dock_failed",
   },
 };
 
@@ -499,10 +1327,14 @@ class EcovacsGoatCard extends HTMLElement {
     const endDisabled = unavailable || returning || (!mowing && !paused && !errorState);
     const dockDisabled = unavailable || docked;
     const primaryAction = mowing ? "pause" : "start";
-    const primaryLabel = mowing ? "Pause" : paused ? "Resume" : "Start";
+    const primaryLabel = mowing
+      ? this._t("pause")
+      : paused
+        ? this._t("resume")
+        : this._t("start");
     const primaryIcon = mowing ? "mdi:pause" : "mdi:play";
     const primaryClass = mowing ? "pause" : "primary";
-    const dockLabel = returning ? "Cancel Dock" : "Dock";
+    const dockLabel = returning ? this._t("cancel_dock") : this._t("dock");
     const dockIcon = returning ? "mdi:home-export-outline" : "mdi:home-import-outline";
     const dockAction = returning ? "cancel_dock" : "dock";
     const keepaliveRemaining = this._keepaliveRemainingSeconds();
@@ -511,7 +1343,8 @@ class EcovacsGoatCard extends HTMLElement {
     const keepaliveIcon = keepaliveActive ? "mdi:timer-sand" : "mdi:access-point-network";
     const keepaliveLabel = keepaliveActive
       ? this._formatKeepaliveRemaining(keepaliveRemaining)
-      : "Keepalive";
+      : this._t("keepalive");
+    const keepaliveTitle = this._t(keepaliveActive ? "keepalive_stop" : "keepalive_help");
 
     this.innerHTML = `
       <ha-card>
@@ -519,18 +1352,18 @@ class EcovacsGoatCard extends HTMLElement {
         <div class="header">
           <div class="title">
             <ha-icon icon="mdi:robot-mower-outline"></ha-icon>
-            <h2>${this._escape(this.config.name || this._friendlyName(mower) || "Mower")}</h2>
+            <h2>${this._escape(this.config.name || this._friendlyName(mower) || this._t("mower"))}</h2>
           </div>
           <div class="chip ${chipClass}">
             <ha-icon icon="${meta.icon}"></ha-icon>
-            ${this._escape(meta.label)}
+            ${this._escape(this._t(meta.label))}
           </div>
         </div>
 
         <div class="summary">
-          ${this._metric("Mowing area", this._formatAreaState(area))}
-          ${this._metric("Progress", this._formatRoundedState(progress))}
-          ${this._metric("Battery", this._formatState(battery))}
+          ${this._metric(this._t("mowing_area"), this._formatAreaState(area))}
+          ${this._metric(this._t("progress"), this._formatRoundedState(progress))}
+          ${this._metric(this._t("battery"), this._formatState(battery))}
         </div>
 
         ${this._errorLine(error)}
@@ -544,13 +1377,13 @@ class EcovacsGoatCard extends HTMLElement {
           </button>
           <button class="${this._buttonClass("stop", "end")}" data-action="end" ${endDisabled ? "disabled" : ""}>
             <ha-icon icon="mdi:stop"></ha-icon>
-            <span>End</span>
+            <span>${this._t("end")}</span>
           </button>
           <button class="${this._buttonClass("", dockAction)}" data-action="${dockAction}" ${dockDisabled ? "disabled" : ""}>
             <ha-icon icon="${dockIcon}"></ha-icon>
             <span>${dockLabel}</span>
           </button>
-          <button class="${this._buttonClass(keepaliveClass, "keepalive")}" data-action="keepalive">
+          <button class="${this._buttonClass(keepaliveClass, "keepalive")}" data-action="keepalive" title="${this._escape(keepaliveTitle)}">
             <ha-icon icon="${keepaliveIcon}"></ha-icon>
             <span>${keepaliveLabel}</span>
           </button>
@@ -705,7 +1538,7 @@ class EcovacsGoatCard extends HTMLElement {
       slot.innerHTML = "";
       this._lastMapStructureSignature = null;
     } else if (render.empty) {
-      slot.innerHTML = `<div class="map"><div class="map-empty">Waiting for live map data</div></div>`;
+      slot.innerHTML = `<div class="map"><div class="map-empty">${this._escape(this._t("waiting_for_map"))}</div></div>`;
       this._lastMapStructureSignature = null;
     } else {
       slot.innerHTML = `<div class="map">${this._buildMapSvgHtml(render)}</div>`;
@@ -730,8 +1563,9 @@ class EcovacsGoatCard extends HTMLElement {
     if (label) {
       label.textContent = active
         ? this._formatKeepaliveRemaining(remaining)
-        : "Keepalive";
+        : this._t("keepalive");
     }
+    button.title = this._t(active ? "keepalive_stop" : "keepalive_help");
   }
 
   _runStateAction(key) {
@@ -779,15 +1613,25 @@ class EcovacsGoatCard extends HTMLElement {
       expectedValue: value,
       retryAfterMs: 5000,
       timeoutMs: 16000,
-      failureMessage: `Cut direction did not change to ${value} degrees.`,
+      failureMessage: "cut_direction_timeout",
+      failureVars: { value },
       attempts: 1,
     });
     this._callAction("number", "set_value", this.config.direction_entity, { value }).catch(
-      () => this._failPendingAction(`direction-${value}`, `Could not set cut direction to ${value} degrees.`)
+      () => this._failPendingAction(`direction-${value}`, "cut_direction_rejected")
     );
   }
 
   _runKeepaliveAction() {
+    if (this._keepaliveRemainingSeconds() > 0) {
+      this._keepaliveUntil = 0;
+      this._stopKeepaliveCountdown();
+      this._maybeRequestLivePositionStream("card_keepalive_stop", true, 0, true)?.catch(
+        () => {}
+      );
+      this.render();
+      return;
+    }
     this._startKeepalive("card_keepalive_button", true);
   }
 
@@ -803,7 +1647,7 @@ class EcovacsGoatCard extends HTMLElement {
     request?.catch(() => {
       this._keepaliveUntil = 0;
       this._stopKeepaliveCountdown();
-      this._showToast("Could not start mower keepalive.");
+      this._showToast(this._t("keepalive_failed"));
       this.render();
     });
     this.render();
@@ -891,8 +1735,9 @@ class EcovacsGoatCard extends HTMLElement {
     if (this._pendingAction?.key !== key) {
       return;
     }
+    const vars = this._pendingAction.failureVars;
     this._clearPendingAction();
-    this._showToast(message);
+    this._showToast(this._t(message, vars));
     this.render();
   }
 
@@ -933,7 +1778,7 @@ class EcovacsGoatCard extends HTMLElement {
   _maybeRequestLivePositionStream(
     reason,
     force = false,
-    durationSeconds = 0,
+    durationSeconds = undefined,
     surfaceErrors = false
   ) {
     if (!this.config || !this._hass || (!force && !this._cardIsVisible())) {
@@ -956,7 +1801,7 @@ class EcovacsGoatCard extends HTMLElement {
       reason,
       force,
     };
-    if (durationSeconds > 0) {
+    if (durationSeconds !== undefined) {
       serviceData.duration_seconds = durationSeconds;
     }
     return this._hass
@@ -1022,7 +1867,7 @@ class EcovacsGoatCard extends HTMLElement {
     return `
       <div class="metric">
         <div class="label">${this._escape(label)}</div>
-        <div class="value">${value || "Unavailable"}</div>
+        <div class="value">${value || this._escape(this._t("unavailable"))}</div>
       </div>
     `;
   }
@@ -1054,7 +1899,7 @@ class EcovacsGoatCard extends HTMLElement {
     }
     if (render.empty) {
       this._lastMapStructureSignature = null;
-      return `<div class="map"><div class="map-empty">Waiting for live map data</div></div>`;
+      return `<div class="map"><div class="map-empty">${this._escape(this._t("waiting_for_map"))}</div></div>`;
     }
     this._lastMapStructureSignature = render.structureSignature;
     return `<div class="map">${this._buildMapSvgHtml(render)}</div>`;
@@ -1114,6 +1959,9 @@ class EcovacsGoatCard extends HTMLElement {
       keep("rtk_station", map.rtk_station);
       keep("areas", map.areas);
       keep("no_go_zones", map.no_go_zones);
+      if (map.millimetres === true || map.millimetres === false) {
+        model.millimetres = map.millimetres;
+      }
     }
 
     const hasGeometry = Boolean(
@@ -1141,6 +1989,7 @@ class EcovacsGoatCard extends HTMLElement {
       rtk_station: model.rtk_station,
       areas: model.areas,
       no_go_zones: model.no_go_zones,
+      millimetres: model.millimetres === true,
     };
   }
 
@@ -1163,6 +2012,7 @@ class EcovacsGoatCard extends HTMLElement {
       resolved.rtk_station,
       resolved.areas,
       resolved.no_go_zones,
+      resolved.millimetres,
     ]);
   }
 
@@ -1206,7 +2056,8 @@ class EcovacsGoatCard extends HTMLElement {
 
     const width = 360;
     const height = 300;
-    const bounds = this._mapBounds(points);
+    const millimetres = resolved.millimetres === true;
+    const bounds = this._viewBounds(this._mapBounds(points), millimetres);
 
     // Static layers: only depend on the persistent geometry + viewport. When
     // these are unchanged we can patch the dynamic layers in place.
@@ -1256,7 +2107,7 @@ class EcovacsGoatCard extends HTMLElement {
     const liveSvgPath = this._path(livePath, bounds, width, height);
     const currentPoint = current ? this._project(current, bounds, width, height) : null;
     const currentHeading = current
-      ? this._mowerHeading(current, charge, livePath, mowerState)
+      ? this._mowerHeading(current, charge, livePath, mowerState, millimetres)
       : 0;
     const markerAnimation = this._mowerMarkerAnimation(
       current,
@@ -1303,7 +2154,7 @@ class EcovacsGoatCard extends HTMLElement {
 
   _buildMapSvgHtml(render) {
     return `
-      <svg viewBox="0 0 ${render.width} ${render.height}" role="img" aria-label="Live mower map">
+      <svg viewBox="0 0 ${render.width} ${render.height}" role="img" aria-label="${this._escape(this._t("live_map_label"))}">
         ${render.gardenMarkup}
         ${render.obstacleMarkup}
         <path class="map-mowed-area"${render.mowedAreaPath ? ` d="${render.mowedAreaPath}"` : ""}></path>
@@ -1437,6 +2288,23 @@ class EcovacsGoatCard extends HTMLElement {
     return { minX, maxX, minY, maxY };
   }
 
+  _viewBounds(bounds, millimetres) {
+    if (!millimetres) {
+      return bounds;
+    }
+    const padX = Math.max(0, (MILLIMETRE_MIN_SPAN - (bounds.maxX - bounds.minX)) / 2);
+    const padY = Math.max(0, (MILLIMETRE_MIN_SPAN - (bounds.maxY - bounds.minY)) / 2);
+    if (!padX && !padY) {
+      return bounds;
+    }
+    return {
+      minX: bounds.minX - padX,
+      maxX: bounds.maxX + padX,
+      minY: bounds.minY - padY,
+      maxY: bounds.maxY + padY,
+    };
+  }
+
   _path(points, bounds, width, height) {
     if (points.length < 2) {
       return "";
@@ -1468,7 +2336,7 @@ class EcovacsGoatCard extends HTMLElement {
     ].join(" ");
   }
 
-  _mowerHeading(current, charge, path, mowerState) {
+  _mowerHeading(current, charge, path, mowerState, millimetres) {
     if (mowerState === "docked" && charge.length) {
       const heading = this._headingToTarget(current, charge[0]);
       if (heading !== null) {
@@ -1476,7 +2344,12 @@ class EcovacsGoatCard extends HTMLElement {
       }
       return Number(charge[0].a || current.a || 0) + 180;
     }
-    return this._heading(current, path);
+    // On a millimetre map, onPos `a` is a math angle (0 east, counter-clockwise)
+    // and matches the direction of travel. SVG rotation is clockwise.
+    if (millimetres && Number.isFinite(Number(current?.a))) {
+      return -Number(current.a);
+    }
+    return this._heading(current, path, millimetres);
   }
 
   _headingToTarget(current, target) {
@@ -1488,8 +2361,12 @@ class EcovacsGoatCard extends HTMLElement {
     return (Math.atan2(dy, dx) * 180) / Math.PI;
   }
 
-  _heading(current, path) {
-    const previous = this._previousPosition(current, path);
+  _heading(current, path, millimetres) {
+    const previous = this._previousPosition(
+      current,
+      path,
+      millimetres ? MILLIMETRE_HEADING_LOOKBACK : 20
+    );
     if (previous) {
       const dx = current.x - previous.x;
       const dy = -(current.y - previous.y);
@@ -1497,21 +2374,21 @@ class EcovacsGoatCard extends HTMLElement {
         return (Math.atan2(dy, dx) * 180) / Math.PI;
       }
     }
-    return this._mowerHeadingToSvg(current) ?? 0;
+    return this._mowerHeadingToSvg(current, millimetres) ?? 0;
   }
 
-  _mowerHeadingToSvg(position) {
+  _mowerHeadingToSvg(position, millimetres) {
     const heading = Number(position?.a);
     if (!Number.isFinite(heading)) {
       return null;
     }
-    return heading - 90;
+    return millimetres ? -heading : heading - 90;
   }
 
-  _previousPosition(current, path) {
+  _previousPosition(current, path, minDistance) {
     for (let index = path.length - 1; index >= 0; index -= 1) {
       const candidate = path[index];
-      if (Math.hypot(current.x - candidate.x, current.y - candidate.y) > 20) {
+      if (Math.hypot(current.x - candidate.x, current.y - candidate.y) > minDistance) {
         return candidate;
       }
     }
@@ -1635,8 +2512,8 @@ class EcovacsGoatCard extends HTMLElement {
     return `
       <div class="direction">
         <div class="direction-header">
-          <span>Cut direction</span>
-          <span class="direction-value">${Number.isFinite(displayValue) ? `${displayValue}°` : "Unknown"}</span>
+          <span>${this._t("cut_direction")}</span>
+          <span class="direction-value">${Number.isFinite(displayValue) ? `${displayValue}°` : this._escape(this._t("unknown"))}</span>
         </div>
         <div class="direction-presets">
           ${[0, 45, 90, 135, 180]
@@ -1658,12 +2535,26 @@ class EcovacsGoatCard extends HTMLElement {
     `;
   }
 
+  _t(key, vars) {
+    const language = String(this._hass?.locale?.language || "en")
+      .toLowerCase()
+      .split("-")[0];
+    const table = I18N[language] || I18N.en;
+    const template = table[key] ?? I18N.en[key] ?? key;
+    if (!vars) {
+      return template;
+    }
+    return template.replace(/\{(\w+)\}/g, (_, name) =>
+      vars[name] === undefined || vars[name] === null ? "" : String(vars[name])
+    );
+  }
+
   _formatState(stateObj) {
     if (!stateObj) {
-      return "Unavailable";
+      return this._t("unavailable");
     }
     if (stateObj.state === "unknown" || stateObj.state === "unavailable") {
-      return this._label(stateObj.state);
+      return this._t(stateObj.state);
     }
     if (this._hass?.formatEntityState) {
       return this._escape(this._hass.formatEntityState(stateObj));
@@ -1674,10 +2565,10 @@ class EcovacsGoatCard extends HTMLElement {
 
   _formatAreaState(stateObj) {
     if (!stateObj) {
-      return "Unavailable";
+      return this._t("unavailable");
     }
     if (stateObj.state === "unknown" || stateObj.state === "unavailable") {
-      return this._label(stateObj.state);
+      return this._t(stateObj.state);
     }
 
     const targetUnit = this._areaDisplayUnit();
@@ -1714,10 +2605,10 @@ class EcovacsGoatCard extends HTMLElement {
 
   _formatRoundedState(stateObj) {
     if (!stateObj) {
-      return "Unavailable";
+      return this._t("unavailable");
     }
     if (stateObj.state === "unknown" || stateObj.state === "unavailable") {
-      return this._label(stateObj.state);
+      return this._t(stateObj.state);
     }
     const value = Number(stateObj.state);
     if (!Number.isFinite(value)) {
