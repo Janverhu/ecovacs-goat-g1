@@ -913,6 +913,56 @@ _SCHEDULED_MOW = {
 }
 
 
+def test_idle_readback_keeps_a_job_reported_by_on_clean_info() -> None:
+    """The O1200 answers getCleanInfo with idle while onCleanInfo says it is mowing."""
+    state = apply_command_data(
+        MowerState(activity=MowerActivity.DOCKED),
+        "onCleanInfo",
+        {
+            "trigger": "app",
+            "state": "clean",
+            "cleanState": {
+                "motionState": "working",
+                "cid": "122",
+                "content": {"type": "auto", "subContent": {"type": "idle"}},
+            },
+        },
+    )
+
+    assert state.activity is MowerActivity.MOWING
+    assert state.task_type == "auto"
+    assert state.reported_job_running is True
+
+    state = apply_command_data(
+        state,
+        "getInfo",
+        {"getCleanInfo": {"data": {"state": "idle"}, "code": 0, "msg": "ok"}},
+    )
+
+    assert state.activity is MowerActivity.MOWING
+    assert state.task_type == "auto"
+
+    state = apply_command_data(state, "onCleanInfo", {"trigger": "app", "state": "idle"})
+    state = apply_command_data(state, "getCleanInfo", {"state": "idle"})
+
+    assert state.activity is MowerActivity.IDLE
+    assert state.task_type is None
+    assert state.reported_job_running is False
+
+
+def test_charging_clears_a_job_reported_by_on_clean_info() -> None:
+    """The O1200 ends a mow with onChargeState, not an idle onCleanInfo."""
+    state = apply_command_data(
+        MowerState(activity=MowerActivity.PAUSED, reported_job_running=True),
+        "onChargeState",
+        {"isCharging": 1, "mode": "slot"},
+    )
+    state = apply_command_data(state, "getCleanInfo", {"state": "idle"})
+
+    assert state.reported_job_running is False
+    assert state.activity is MowerActivity.DOCKED
+
+
 def test_o_series_scheduled_mow_reports_through_schedule_task_info() -> None:
     """The O1200 LiDAR Pro keeps getCleanInfo idle during a scheduled mow."""
     state = apply_command_data(

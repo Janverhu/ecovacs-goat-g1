@@ -91,6 +91,12 @@ def test_only_the_lidar_pro_has_an_edge_trimmer() -> None:
         assert profile.clean_body("pause", "borderrotate") == profile.clean_body("pause")
 
 
+def test_only_the_lidar_pro_map_is_marked_millimetres() -> None:
+    assert profile_for_model("GOAT O1200 LiDAR Pro").millimetre_map is True
+    for model in ("GOAT O800 RTK", "GOAT O1200", "ECOVACS GOAT G1-800", "Something Else"):
+        assert profile_for_model(model).millimetre_map is False
+
+
 def test_only_the_o_series_reads_scheduled_jobs_separately() -> None:
     assert profile_for_model("GOAT O1200 LiDAR Pro").schedule_info_command == (
         "getScheduleTaskInfo"

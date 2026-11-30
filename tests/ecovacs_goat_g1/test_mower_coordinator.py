@@ -537,6 +537,123 @@ async def test_o_series_readback_keeps_a_scheduled_mow_running(model: str) -> No
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("model", ["GOAT O800 RTK", "GOAT O1200 LiDAR Pro"])
+async def test_o_series_readback_keeps_an_app_mow_running(model: str) -> None:
+    """An idle getCleanInfo readback must not end a job onCleanInfo already reported."""
+    api = FakeApi()
+    api.getinfo = {
+        "getCleanInfo": {"code": 0, "msg": "ok", "data": {"state": "idle"}},
+    }
+    coordinator = _coordinator(
+        api, MowerState(activity=MowerActivity.DOCKED), model=model
+    )
+    _push(
+        coordinator,
+        "onCleanInfo",
+        {
+            "trigger": "app",
+            "state": "clean",
+            "cleanState": {
+                "motionState": "working",
+                "cid": "122",
+                "content": {"type": "auto", "subContent": {"type": "idle"}},
+            },
+        },
+    )
+    await asyncio.sleep(0)
+
+    await coordinator.async_refresh_state()
+
+    assert coordinator.data.activity is MowerActivity.MOWING
+    assert coordinator.data.task_type == "auto"
+    _push(
+        coordinator,
+        "onPos",
+        {"deebotPos": {"x": -1000, "y": -200, "a": 90, "invalid": 0}, "mid": "0"},
+    )
+    await asyncio.sleep(0)
+    assert coordinator.data.map.position_history
+
+    _push(coordinator, "onCleanInfo", {"trigger": "app", "state": "idle"})
+    await asyncio.sleep(0)
+    await coordinator.async_refresh_state()
+    assert coordinator.data.activity is MowerActivity.IDLE
+    await coordinator.async_stop()
+
+
+@pytest.mark.asyncio
+async def test_o_series_stop_lets_the_idle_readback_through() -> None:
+    """Stop mowing from Home Assistant ends the job without waiting for a push."""
+    api = FakeApi()
+    api.getinfo = {
+        "getCleanInfo": {"code": 0, "msg": "ok", "data": {"state": "idle"}},
+    }
+    coordinator = _coordinator(
+        api, MowerState(activity=MowerActivity.DOCKED), model="GOAT O1200 LiDAR Pro"
+    )
+    coordinator._last_readback_at = mower_coordinator.monotonic()
+    _push(
+        coordinator,
+        "onCleanInfo",
+        {"trigger": "app", "state": "clean", "cleanState": {"motionState": "working"}},
+    )
+    await asyncio.sleep(0)
+
+    await coordinator.end_mowing()
+    await coordinator.async_refresh_state()
+
+    assert coordinator.data.reported_job_running is False
+    assert coordinator.data.activity is MowerActivity.IDLE
+    await coordinator.async_stop()
+
+
+@pytest.mark.asyncio
+async def test_g1_idle_readback_still_ends_a_pushed_job() -> None:
+    """The G1 *_V2 path is unchanged: an idle readback ends the job."""
+    api = FakeApi()
+    api.getinfo = {
+        "getCleanInfo_V2": {"code": 0, "msg": "ok", "data": {"state": "idle"}},
+    }
+    coordinator = _coordinator(api, MowerState(activity=MowerActivity.DOCKED))
+    _push(
+        coordinator,
+        "onCleanInfo_V2",
+        {"trigger": "app", "state": "clean", "cleanState": {"motionState": "working"}},
+    )
+    await asyncio.sleep(0)
+    assert coordinator.data.activity is MowerActivity.MOWING
+
+    await coordinator.async_refresh_state()
+
+    assert coordinator.data.activity is MowerActivity.IDLE
+    assert coordinator.data.reported_job_running is False
+    await coordinator.async_stop()
+
+
+@pytest.mark.asyncio
+async def test_zero_duration_stops_keepalive(monkeypatch: pytest.MonkeyPatch) -> None:
+    """duration_seconds 0 cancels a keepalive that is still in its window."""
+    monkeypatch.setattr(mower_coordinator, "APP_PING_INTERVAL_SECONDS", 30)
+    api = FakeApi()
+    coordinator = _coordinator(api, MowerState(activity=MowerActivity.MOWING))
+
+    await coordinator.async_request_live_position_stream(
+        "card_keepalive_button", force=True, duration_seconds=600
+    )
+    task = coordinator._live_position_keepalive_task
+    assert task is not None
+
+    await coordinator.async_request_live_position_stream(
+        "card_keepalive_stop", duration_seconds=0
+    )
+    await asyncio.wait({task}, timeout=1)
+
+    assert task.cancelled() or task.done()
+    assert coordinator._live_position_keepalive_until is None
+    await coordinator.async_stop()
+
+
+@pytest.mark.asyncio
 async def test_g1_readback_does_not_ask_for_schedule_task_info() -> None:
     api = FakeApi()
     coordinator = _coordinator(api, MowerState())
