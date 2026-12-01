@@ -145,6 +145,10 @@
           "latest_export_session": {
             "name": "Zadnja izvožena seja"
           }
+        },
+        "state": {
+          "active": "Aktiven",
+          "inactive": "Neaktiven"
         }
       },
       "stats_area": {

@@ -145,6 +145,10 @@
           "latest_export_session": {
             "name": "Последна експортирана сесия"
           }
+        },
+        "state": {
+          "active": "Активен",
+          "inactive": "Неактивен"
         }
       },
       "stats_area": {

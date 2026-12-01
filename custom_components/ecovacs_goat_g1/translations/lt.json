@@ -145,6 +145,10 @@
           "latest_export_session": {
             "name": "Naujausia eksportuota sesija"
           }
+        },
+        "state": {
+          "active": "Aktyvus",
+          "inactive": "Neaktyvus"
         }
       },
       "stats_area": {

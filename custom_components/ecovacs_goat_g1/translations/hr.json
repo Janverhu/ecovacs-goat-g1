@@ -145,6 +145,10 @@
           "latest_export_session": {
             "name": "Posljednja izvezena sesija"
           }
+        },
+        "state": {
+          "active": "Aktivan",
+          "inactive": "Neaktivan"
         }
       },
       "stats_area": {

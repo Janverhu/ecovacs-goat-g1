@@ -145,6 +145,10 @@
           "latest_export_session": {
             "name": "Viimeisin viety istunto"
           }
+        },
+        "state": {
+          "active": "Aktiivinen",
+          "inactive": "Ei aktiivinen"
         }
       },
       "stats_area": {

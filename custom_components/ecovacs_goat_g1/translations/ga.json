@@ -145,6 +145,10 @@
           "latest_export_session": {
             "name": "An seisiún easpórtáilte is déanaí"
           }
+        },
+        "state": {
+          "active": "Gníomhach",
+          "inactive": "Neamhghníomhach"
         }
       },
       "stats_area": {

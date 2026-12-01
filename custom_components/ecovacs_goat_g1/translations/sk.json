@@ -145,6 +145,10 @@
           "latest_export_session": {
             "name": "Posledná exportovaná relácia"
           }
+        },
+        "state": {
+          "active": "Aktívny",
+          "inactive": "Neaktívny"
         }
       },
       "stats_area": {

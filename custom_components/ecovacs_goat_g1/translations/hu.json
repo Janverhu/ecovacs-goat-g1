@@ -145,6 +145,10 @@
           "latest_export_session": {
             "name": "Legutóbbi exportált munkamenet"
           }
+        },
+        "state": {
+          "active": "Aktív",
+          "inactive": "Inaktív"
         }
       },
       "stats_area": {

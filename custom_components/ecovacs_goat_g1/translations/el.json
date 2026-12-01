@@ -145,6 +145,10 @@
           "latest_export_session": {
             "name": "Τελευταία εξαγόμενη περίοδος"
           }
+        },
+        "state": {
+          "active": "Ενεργή",
+          "inactive": "Ανενεργή"
         }
       },
       "stats_area": {

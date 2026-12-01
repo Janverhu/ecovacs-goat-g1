@@ -145,6 +145,10 @@
           "latest_export_session": {
             "name": "Laatste geëxporteerde sessie"
           }
+        },
+        "state": {
+          "active": "Actief",
+          "inactive": "Inactief"
         }
       },
       "stats_area": {
