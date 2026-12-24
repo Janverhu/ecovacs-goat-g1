@@ -12,6 +12,10 @@ name: Develop pre-release
 # advances, the new version is written back into manifest.json on develop so the
 # stable promote flow in release.yml stays in sync. Stable releases are handled
 # separately by release.yml.
+#
+# Each beta tag points at its own commit that sets manifest.json to the beta
+# version, so Home Assistant shows the version that is installed. That commit is
+# only reachable from the tag and never lands on develop.
 
 on:
   push:
@@ -64,7 +68,6 @@ jobs:
           echo "Publishing pre-release ${version}"
 
       - name: Sync develop manifest when the beta line advances
-        id: sync
         env:
           VERSION: ${{ steps.ver.outputs.version }}
           BASE: ${{ steps.ver.outputs.base }}
@@ -83,13 +86,25 @@ jobs:
               git push origin HEAD:develop
             fi
           fi
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Tag the beta with its own manifest version
+        env:
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          python -c "import json, os; p='custom_components/ecovacs_goat_g1/manifest.json'; d=json.load(open(p)); d['version']=os.environ['VERSION']; f=open(p,'w'); json.dump(d,f,indent=2); f.write('\n'); f.close()"
+          if ! git diff --quiet -- custom_components/ecovacs_goat_g1/manifest.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add custom_components/ecovacs_goat_g1/manifest.json
+            git commit -m "Pre-release ${VERSION}"
+          fi
+          git tag "$VERSION"
+          git push origin "refs/tags/${VERSION}"
 
       - name: Publish pre-release ${{ steps.ver.outputs.version }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.ver.outputs.version }}
-          target_commitish: ${{ steps.sync.outputs.sha }}
           prerelease: true
           generate_release_notes: true
 
