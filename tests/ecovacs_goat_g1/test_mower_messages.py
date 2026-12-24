@@ -1024,6 +1024,81 @@ def test_charging_or_an_app_job_ends_a_scheduled_mow() -> None:
     assert app_job.task_type is None
 
 
+# getScheduleTaskInfo from an O1200 LiDAR Pro days after rain stopped its
+# scheduled mow. It says this while charging and during an app-started mow.
+_RAIN_STOPPED_SCHEDULE = {
+    "trigger": "rain",
+    "other": "rotation",
+    "rotationPause": 1,
+    "ssid": "6",
+    "state": "clean",
+    "cleanState": {
+        "motionState": "pause",
+        "content": {"type": "spotArea", "value": "1", "subContent": {"type": "spotArea"}},
+    },
+}
+
+
+def _o1200_readback(state: MowerState, *, charging: int) -> MowerState:
+    return apply_command_data(
+        state,
+        "getInfo",
+        {
+            "getChargeState": {"data": {"isCharging": charging, "mode": "slot"}},
+            "getCleanInfo": {"data": {"trigger": "app", "other": "", "state": "idle"}},
+            "getScheduleTaskInfo": {"data": _RAIN_STOPPED_SCHEDULE},
+        },
+    )
+
+
+def test_rain_stopped_schedule_does_not_hide_the_dock() -> None:
+    state = _o1200_readback(MowerState(), charging=1)
+    state = _o1200_readback(state, charging=1)
+
+    assert state.activity is MowerActivity.DOCKED
+    assert state.task_type is None
+    assert state.schedule_task_running is False
+    assert state.schedule_task_open is True
+
+
+def test_rain_stopped_schedule_does_not_pause_an_app_mow() -> None:
+    state = _o1200_readback(MowerState(), charging=1)
+    state = apply_command_data(
+        state,
+        "onCleanInfo",
+        {
+            "trigger": "app",
+            "state": "clean",
+            "cleanState": {"motionState": "working", "content": {"type": "auto"}},
+        },
+    )
+    for x in (1000, 2000):
+        state = apply_command_data(
+            state, "onPos", {"mid": "0", "deebotPos": {"x": x, "y": 100, "a": 0}}
+        )
+        state = _o1200_readback(state, charging=0)
+
+    assert state.activity is MowerActivity.MOWING
+    assert state.task_type == "auto"
+    assert [position.x for position in state.map.position_history] == [1000, 2000]
+
+
+def test_a_running_schedule_can_still_be_paused_on_the_lawn() -> None:
+    """A leftover app job flag must not hide a real pause of a scheduled mow."""
+    state = apply_command_data(
+        MowerState(activity=MowerActivity.DOCKED, reported_job_running=True),
+        "onScheduleTaskInfo",
+        _SCHEDULED_MOW,
+    )
+    state = apply_command_data(state, "onScheduleTaskInfo", _RAIN_STOPPED_SCHEDULE)
+
+    assert state.activity is MowerActivity.PAUSED
+
+    state = apply_command_data(state, "onScheduleTaskInfo", {"state": "idle"})
+
+    assert state.schedule_task_open is False
+
+
 def test_error_codes_carry_the_app_alert_text() -> None:
     blocked = apply_command_data(MowerState(), "onError", {"code": [406]})
     sensor = apply_command_data(MowerState(), "onError", {"code": [433]})

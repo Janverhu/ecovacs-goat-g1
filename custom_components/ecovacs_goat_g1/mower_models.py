@@ -328,6 +328,9 @@ class MowerState:
     task_id: str | None = None
     task_type: str | None = None
     schedule_task_running: bool = False
+    # True while ScheduleTaskInfo lists an unfinished job, including one that
+    # rain stopped days ago and that does not describe the mower right now.
+    schedule_task_open: bool = False
     # True after onCleanInfo says a job is running. An idle getCleanInfo
     # readback must not clear that job; the O1200 LiDAR Pro answers the
     # readback with idle for the whole mow.

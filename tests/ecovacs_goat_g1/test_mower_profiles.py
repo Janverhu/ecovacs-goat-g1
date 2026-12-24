@@ -106,6 +106,9 @@ def test_only_the_o_series_reads_scheduled_jobs_separately() -> None:
     )
     assert profile_for_model("ECOVACS GOAT G1-800").schedule_info_command is None
     assert profile_for_model("Something Else").schedule_info_command is None
+    assert profile_for_model("GOAT O1200 LiDAR Pro").schedule_command == "setScheduleTask"
+    assert profile_for_model("ECOVACS GOAT G1-800").schedule_command is None
+    assert profile_for_model("Something Else").schedule_command is None
 
 
 def test_lens_brush_is_a_g1_line_part() -> None:

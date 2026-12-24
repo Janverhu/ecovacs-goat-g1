@@ -607,6 +607,111 @@ async def test_o_series_stop_lets_the_idle_readback_through() -> None:
     await coordinator.async_stop()
 
 
+_RAIN_STOPPED_SCHEDULE = {
+    "trigger": "rain",
+    "state": "clean",
+    "cleanState": {"motionState": "pause", "content": {"type": "spotArea", "value": "1"}},
+}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("model", ["GOAT O800 RTK", "GOAT O1200 LiDAR Pro"])
+async def test_o_series_mows_and_ends_with_a_rain_stopped_schedule(model: str) -> None:
+    """An app mow keeps running, and End also closes the paused schedule."""
+    api = FakeApi()
+    api.getinfo = {
+        "getChargeState": {"data": {"isCharging": 1}},
+        "getCleanInfo": {"data": {"state": "idle"}},
+        "getScheduleTaskInfo": {"data": _RAIN_STOPPED_SCHEDULE},
+    }
+    coordinator = _coordinator(api, MowerState(), model=model)
+    await coordinator.async_refresh_state()
+    assert coordinator.data.activity is MowerActivity.DOCKED
+
+    api.getinfo["getChargeState"] = {"data": {"isCharging": 0}}
+    _push(
+        coordinator,
+        "onCleanInfo",
+        {"trigger": "app", "state": "clean", "cleanState": {"motionState": "working"}},
+    )
+    await asyncio.sleep(0)
+    await coordinator.async_refresh_state()
+    assert coordinator.data.activity is MowerActivity.MOWING
+
+    await coordinator.end_mowing()
+
+    assert [
+        (command, body)
+        for command, body in api.payloads
+        if command in {"clean", "setScheduleTask"}
+    ] == [
+        ("clean", {"act": "stop", "content": {"type": "auto"}}),
+        ("setScheduleTask", {"act": "stop"}),
+    ]
+    assert coordinator.data.activity is MowerActivity.IDLE
+    assert coordinator.data.schedule_task_open is False
+    await coordinator.async_stop()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("model", "schedule_open"),
+    [("GOAT O1200 LiDAR Pro", False), ("GOAT G1-800", True)],
+)
+async def test_end_sends_no_schedule_stop_when_none_applies(
+    model: str, schedule_open: bool
+) -> None:
+    api = FakeApi()
+    coordinator = _coordinator(
+        api,
+        MowerState(activity=MowerActivity.MOWING, schedule_task_open=schedule_open),
+        model=model,
+    )
+    coordinator._last_readback_at = mower_coordinator.monotonic()
+
+    await coordinator.end_mowing()
+
+    assert "setScheduleTask" not in api.commands
+    await coordinator.async_stop()
+
+
+@pytest.mark.asyncio
+async def test_end_reports_a_refused_schedule_stop() -> None:
+    class RefusingApi(FakeApi):
+        async def control(self, device: Any, command: str, payload: Any) -> dict:
+            reply = await super().control(device, command, payload)
+            if command == "setScheduleTask":
+                raise mower_coordinator.EcovacsApiError("refused")
+            return reply
+
+    coordinator = _coordinator(
+        RefusingApi(),
+        MowerState(activity=MowerActivity.MOWING, schedule_task_open=True),
+        model="GOAT O1200 LiDAR Pro",
+    )
+    coordinator._last_readback_at = mower_coordinator.monotonic()
+
+    with pytest.raises(mower_coordinator.HomeAssistantError):
+        await coordinator.end_mowing()
+
+    assert coordinator.data.schedule_task_open is True
+    await coordinator.async_stop()
+
+
+@pytest.mark.asyncio
+async def test_g1_ignores_schedule_task_info_pushes() -> None:
+    api = FakeApi()
+    coordinator = _coordinator(
+        api, MowerState(activity=MowerActivity.MOWING), model="GOAT G1-800"
+    )
+
+    _push(coordinator, "onScheduleTaskInfo", _RAIN_STOPPED_SCHEDULE)
+    await asyncio.sleep(0)
+
+    assert coordinator.data.activity is MowerActivity.MOWING
+    await coordinator.async_stop()
+
+
 @pytest.mark.asyncio
 async def test_g1_idle_readback_still_ends_a_pushed_job() -> None:
     """The G1 *_V2 path is unchanged: an idle readback ends the job."""

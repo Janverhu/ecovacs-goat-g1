@@ -97,6 +97,18 @@ The O1200 LiDAR Pro reports a scheduled mow only through `onScheduleTaskInfo`
 `cleanState.content.type` `spotArea`). Its `getCleanInfo` stays `idle` for
 the whole job, so that reply must not end a running scheduled job.
 
+When rain stops a scheduled mow, `getScheduleTaskInfo` keeps answering with
+`trigger` `rain` and `motionState` `pause` for days, while the mower charges and
+while it runs an app-started job. That pause is ignored in both cases. `clean`
+with `act` `stop` is accepted but leaves the scheduled job paused. The app ends
+it with `setScheduleTask` and body `{"act":"stop"}`. That comes from the app's
+code; no mower reply to it has been captured yet.
+
+On the O1200 LiDAR Pro, `setCutDirection` is accepted, but in one captured mow
+the mower pushed `onCutDirection` `0` on reaching the lawn, together with
+`onAreaParameter`, which lists an `angle` per `areaID`. The command that sets the
+per-area angle is not captured yet.
+
 - Device commands use the N-GIoT endpoint `/api/iot/endpoint/control` with `apn=<command>` and `fmt=j`.
 - Command bodies use the app-style envelope with header version `0.0.22`.
 - Live updates arrive over ECOVACS MQTT topics shaped like `iot/atr/on.../<device>/<class>/<resource>/j`.

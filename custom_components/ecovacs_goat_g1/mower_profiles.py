@@ -98,6 +98,9 @@ class CapabilityProfile:
     # Grouped getInfo key for scheduled jobs. The O1200 LiDAR Pro reports a
     # scheduled mow only there while getCleanInfo stays "idle".
     schedule_info_command: str | None
+    # Command that ends a scheduled job. ``clean`` ``stop`` is accepted but
+    # leaves the scheduled job paused, so the app sends this one as well.
+    schedule_command: str | None
     # Fields requested via getPos (UWB vs RTK reference points).
     position_fields: tuple[str, ...]
     # The G1 app lists a camera lens brush. O-series getLifeSpan replies have
@@ -146,6 +149,7 @@ class CapabilityProfile:
             "clean_command": self.clean_command,
             "clean_info_command": self.clean_info_command,
             "schedule_info_command": self.schedule_info_command,
+            "schedule_command": self.schedule_command,
             "position_fields": list(self.position_fields),
             "has_lens_brush": self.has_lens_brush,
             "edge_trim": self.edge_trim,
@@ -167,6 +171,7 @@ _G1_PROFILE = CapabilityProfile(
     clean_always_content=False,
     clean_info_command="getCleanInfo_V2",
     schedule_info_command=None,
+    schedule_command=None,
     position_fields=("chargePos", "deebotPos", "uwbPos"),
     has_lens_brush=True,
     edge_trim=False,
@@ -183,6 +188,7 @@ _O_SERIES_PROFILE = CapabilityProfile(
     clean_always_content=True,
     clean_info_command="getCleanInfo",
     schedule_info_command="getScheduleTaskInfo",
+    schedule_command="setScheduleTask",
     position_fields=("chargePos", "deebotPos", "rtkPos"),
     has_lens_brush=False,
     edge_trim=False,
@@ -199,6 +205,7 @@ _UNKNOWN_PROFILE = CapabilityProfile(
     clean_always_content=False,
     clean_info_command="getCleanInfo_V2",
     schedule_info_command=None,
+    schedule_command=None,
     position_fields=("chargePos", "deebotPos", "uwbPos"),
     has_lens_brush=True,
     edge_trim=False,

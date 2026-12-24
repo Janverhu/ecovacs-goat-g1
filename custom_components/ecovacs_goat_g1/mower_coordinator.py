@@ -24,6 +24,7 @@ from .mower_profiles import (
     EDGE_TRIM_TASK_TYPE,
     CapabilityProfile,
     MapDialect,
+    MowerFamily,
     profile_for_model,
 )
 from .mower_compat import (
@@ -569,6 +570,12 @@ class MowerCoordinator(DataUpdateCoordinator[MowerState]):
                     )
                     return
                 self._last_mqtt_at = now
+                if (
+                    command == "onScheduleTaskInfo"
+                    and self._capability.family is MowerFamily.GOAT_G1
+                ):
+                    # The G1 reports scheduled mows through onCleanInfo_V2.
+                    return
                 previous_state = self.data
                 state = apply_mqtt_payload(self.data, topic, payload)
                 if command == "onPos":
@@ -1753,7 +1760,7 @@ class MowerCoordinator(DataUpdateCoordinator[MowerState]):
         )
 
     async def end_mowing(self) -> None:
-        """End the active mowing session."""
+        """End the active mowing session and any unfinished scheduled job."""
         await self.async_refresh_if_stale()
         await self.control(
             self._capability.clean_command,
@@ -1766,12 +1773,25 @@ class MowerCoordinator(DataUpdateCoordinator[MowerState]):
                 activity=MowerActivity.IDLE,
                 task_type=None,
                 reported_job_running=False,
+                schedule_task_running=False,
             )
         )
         self._schedule_outcome_poll(
             "end_mowing",
             lambda state: state.activity in {MowerActivity.IDLE, MowerActivity.DOCKED},
         )
+        schedule_command = self._capability.schedule_command
+        if schedule_command is None or not self.data.schedule_task_open:
+            return
+        try:
+            await self.control(
+                schedule_command, {"act": "stop"}, refresh_if_stale=False
+            )
+        except EcovacsApiError as err:
+            raise HomeAssistantError(
+                f"Mower did not end its scheduled mow: {err}"
+            ) from err
+        self.async_set_updated_data(replace(self.data, schedule_task_open=False))
 
     async def dock(self) -> None:
         """Return to charge, or cancel an active return-to-charge command."""

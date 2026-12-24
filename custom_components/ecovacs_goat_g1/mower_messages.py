@@ -213,10 +213,12 @@ def apply_command_data(state: MowerState, command: str, data: Any) -> MowerState
                 )
         case "getScheduleTaskInfo" | "onScheduleTaskInfo":
             if isinstance(data, dict) and "state" in data:
-                state = replace(
-                    _apply_clean_info(state, data),
-                    schedule_task_running=_job_running(data),
-                )
+                if not _schedule_pause_is_stale(state, data):
+                    state = replace(
+                        _apply_clean_info(state, data),
+                        schedule_task_running=_job_running(data),
+                    )
+                state = replace(state, schedule_task_open=_job_running(data))
         case "onWorkState" | "getWorkState":
             if isinstance(data, dict):
                 activity = _work_state_activity(data, state.activity)
@@ -552,6 +554,19 @@ def _schedule_slots(tasks: list[Any]) -> tuple[ScheduleSlot, ...]:
 def _job_running(data: dict[str, Any]) -> bool:
     """Return whether a getCleanInfo-style reply describes a running job."""
     return data.get("state") not in (None, "idle")
+
+
+def _schedule_pause_is_stale(state: MowerState, data: dict[str, Any]) -> bool:
+    """Return whether a paused scheduled job does not describe the mower now.
+
+    The O1200 LiDAR Pro keeps reporting a scheduled mow that rain stopped as
+    paused, for days, while it charges and while it runs an app-started job.
+    """
+    if _clean_activity(data, state.activity) is not MowerActivity.PAUSED:
+        return False
+    return state.charging is True or (
+        state.reported_job_running and not state.schedule_task_running
+    )
 
 
 def _clean_activity(data: dict[str, Any], current: MowerActivity) -> MowerActivity:
