@@ -1,6 +1,7 @@
 name: Develop pre-release
 
-# Every push to develop publishes an incrementing beta pre-release once the
+# Every push to develop that changes the integration itself
+# (custom_components/) publishes an incrementing beta pre-release once the
 # tests pass (e.g. 0.2.0b1, 0.2.0b2, ...) so testers can install the latest development
 # build straight from HACS via "Show beta versions" - no manual tagging and no
 # branch switching required. After each publish, older pre-releases are removed
@@ -20,6 +21,8 @@ name: Develop pre-release
 on:
   push:
     branches: [develop]
+    paths:
+      - "custom_components/**"
 
 permissions:
   contents: write

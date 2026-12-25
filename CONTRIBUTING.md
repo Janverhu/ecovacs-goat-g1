@@ -20,7 +20,7 @@ and let the workflows advance it.
 
 ### Branches
 
-- **`develop`** — every push publishes a beta pre-release (`.github/workflows/develop-prerelease.yml`).
+- **`develop`** — every push that changes `custom_components/` publishes a beta pre-release (`.github/workflows/develop-prerelease.yml`). Changes to only tests, docs or workflows do not.
 - **`main`** — every push promotes the current line to a stable release (`.github/workflows/release.yml`).
 
 ### The version
