@@ -297,10 +297,10 @@ def test_load_public_key_roundtrip() -> None:
     from cryptography.hazmat.primitives import serialization
     from cryptography.hazmat.primitives.asymmetric import rsa
 
-    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    key = rsa.generate_private_key(public_exponent=65537, key_size=3072)
     der = key.public_key().public_bytes(
         encoding=serialization.Encoding.DER,
         format=serialization.PublicFormat.SubjectPublicKeyInfo,
     )
     loaded = _load_public_key(json.dumps({"publicKey": base64.b64encode(der).decode()}))
-    assert loaded.key_size == 2048
+    assert loaded.key_size == 3072
